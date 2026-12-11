@@ -33,7 +33,7 @@ export default function Dashboard() {
   return (
     <>
       <section className="glass card fade-in">
-        <h1 style={{ fontSize: "2rem", fontWeight: 800, letterSpacing: "-.02em" }}>Welcome back, <span className="grad-text">Shopmate</span></h1>
+        <h1 style={{ fontSize: "2rem", fontWeight: 800, letterSpacing: "-.02em" }}>Welcome back, <span className="grad-text">Navax AI</span></h1>
         <p className="muted" style={{ marginTop: 8 }}>Your status is New Comer — explore Agents and AI Assets with your free coins.</p>
         <div className="kpis">
           <Kpi icon={<Users />} label="Employees" value="448" c={["#2f9bff", "#1d6bff"]} />
@@ -81,7 +81,7 @@ export default function Dashboard() {
           <Tile title="Libraries" icon={<Book />} c={["#1fd391", "#19a8d6"]}>
             <div className="nums"><Num n={1} label="Library(s)" /><Num n={0} label="Application(s)" /></div>
             <div className="tile-sub">Most Used</div>
-            <p>• Shopmate name&apos;s Personal Library - For Self</p>
+            <p>• Navax AI&apos;s Personal Library - For Self</p>
           </Tile>
           <Tile title="Corp Portal" icon={<Building />} c={["#19c6c6", "#1e88ff"]} cls="hl" badge="Active">
             <div className="nums list">

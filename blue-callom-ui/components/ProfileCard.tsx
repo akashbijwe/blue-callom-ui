@@ -10,7 +10,7 @@ export default function ProfileCard() {
         <button className="icon-btn" aria-label="Share"><Share /></button>
       </div>
       <div className="profile-head">
-        <div className="profile-name">Shopmate<br />name<small>BlueCallomer</small></div>
+        <div className="profile-name">Navax<br />AI<small>BlueCallomer</small></div>
         <div className="avatar"><Image src="/navax-mark.png" alt="Navax AI" width={80} height={84} /></div>
       </div>
       <div className="coins"><small>Balance</small><strong>CC 2,500</strong></div>
