@@ -1,0 +1,284 @@
+{
+ "DryCleaning": [
+  {
+   "t": "Tagging & Sorting",
+   "d": "Clothes are tagged to avoid potential mix-ups."
+  },
+  {
+   "t": "Garment Inspection",
+   "d": "Garment is inspected for stains, potential color bleeds, snags, and tears. Assess fiber type for cleaning needs and ensure pockets are empty."
+  },
+  {
+   "t": "Stain Removal",
+   "d": "Pre-wash treatment for all visible stains with specialized stain removers. Focus on tough spots for thorough cleaning."
+  },
+  {
+   "t": "Customized Clean",
+   "d": "Garment-specific solvent-based cleaning tailored to fabric type for gentle and thorough care."
+  },
+  {
+   "t": "Finishing",
+   "d": "Finishing treatments like starch, zari polish, fabric softener, stain repellant, etc., applied as per requirement."
+  },
+  {
+   "t": "Steam Press",
+   "d": "A high-pressure vacuum steam press is done for that crisp and perfect finishing."
+  },
+  {
+   "t": "Quality Check",
+   "d": "Multiple checks to ensure exceptional quality and satisfaction."
+  },
+  {
+   "t": "Packaging",
+   "d": "Flexible packaging options to suit your preference. Choose whether you like your clothes folded or hanged."
+  }
+ ],
+ "Laundry": [
+  {
+   "t": "Tagging & Sorting",
+   "d": "Clothes are tagged & carefully sorted to avoid potential mix-ups."
+  },
+  {
+   "t": "Garment Inspection",
+   "d": "Garment is inspected for stains, potential color bleeds, snags and tears. Assess fiber type for cleaning needs and ensure pockets are empty."
+  },
+  {
+   "t": "Cuff & Collar Treatment",
+   "d": "Cuffs and collars are treated using special detergents."
+  },
+  {
+   "t": "Pre Wash Enzyme Soak",
+   "d": "Clothes with extra soiling and oil stains are treated to a special enzyme soak before washing."
+  },
+  {
+   "t": "Washing",
+   "d": "Clothes are washed as per the load type."
+  },
+  {
+   "t": "Softener / Antiseptic",
+   "d": "Softener or Antiseptic is added as per the customer requirement."
+  },
+  {
+   "t": "Air Drying",
+   "d": "Clothes are air-dried in antibacterial stainless-steel dryers."
+  },
+  {
+   "t": "Steam Ironing",
+   "d": "High-pressure vacuum steam iron is done for that perfect finishing."
+  },
+  {
+   "t": "Packaging",
+   "d": "Clean washed and ironed clothes are neatly packed into stacks in transparent packaging for a seamless delivery."
+  }
+ ],
+ "PremiumLaundry": [
+  {
+   "t": "Tagging & Sorting",
+   "d": "Clothes are tagged to avoid potential mix-ups."
+  },
+  {
+   "t": "Garment Inspection",
+   "d": "Garment is inspected for stains, potential color bleeds, snags, and tears. Assess fiber type for cleaning needs and ensure pockets are empty."
+  },
+  {
+   "t": "Stain Removal",
+   "d": "Pre-wash treatment for all visible stains with specialized stain removers. Focus on tough spots for thorough cleaning."
+  },
+  {
+   "t": "Customized Clean",
+   "d": "Garment-specific water-based cleaning tailored to fabric type for gentle and thorough care."
+  },
+  {
+   "t": "Finishing",
+   "d": "Finishing treatments like starch, zari polish, fabric softener, stain repellant, etc., applied as per requirement."
+  },
+  {
+   "t": "Steam Press",
+   "d": "A high-pressure vacuum steam press is done for that crisp and perfect finishing."
+  },
+  {
+   "t": "Quality Check",
+   "d": "Multiple checks to ensure exceptional quality and satisfaction."
+  },
+  {
+   "t": "Packaging",
+   "d": "Flexible packaging options to suit your preference. Choose whether you like your clothes folded or hanged."
+  }
+ ],
+ "SteamIroning": [
+  {
+   "t": "Garment Inspection",
+   "d": "Inspect fabric, stains, and colors. Assess fiber type for cleaning needs. Check for potential color bleeding."
+  },
+  {
+   "t": "Steam Press",
+   "d": "High-pressure steam ironing is done for a flawless and crisp finish."
+  },
+  {
+   "t": "Quality Check",
+   "d": "Multiple quality checks to ensure top quality and customer satisfaction."
+  },
+  {
+   "t": "Packaging",
+   "d": "Packaging options as per your needs. Combined, Individual or Hanger Packaging."
+  }
+ ],
+ "ShoeCleaning": [
+  {
+   "t": "Inspection",
+   "d": "Inspect shoes for overall condition, material type, and level of dirt and wear. Remove laces for separate wash."
+  },
+  {
+   "t": "Stain Treatment",
+   "d": "Dry brushing to gently remove visible dirt and debris. Pre-wash treatment for all visible stains with specialized stain removers. Focus on tough spots for thorough cleaning."
+  },
+  {
+   "t": "Surface Cleaning",
+   "d": "Cleaning of outer surface of the shoe using material-specific foam or cream cleanser."
+  },
+  {
+   "t": "Inner Sole And Shoes Cleaning",
+   "d": "Comprehensive cleaning of inner soles and shoes for a fresh, odor-free, and spotless finish."
+  },
+  {
+   "t": "Drying",
+   "d": "Air-dry shoes in a well-ventilated area, avoiding direct sunlight to prevent warping and odors."
+  },
+  {
+   "t": "Conditioning",
+   "d": "Shoes surface is gently buffed with cream conditioner to restore suppleness and shine."
+  },
+  {
+   "t": "Quality Check",
+   "d": "Inspect shoes to ensure they are clean and in excellent condition. Clean laces are reinserted."
+  },
+  {
+   "t": "Packaging",
+   "d": "Shoes are packaged in transparent shoe packaging with humidity catchers."
+  }
+ ],
+ "BagCleaning": [
+  {
+   "t": "Inspection",
+   "d": "Inspect bags for overall condition, material type, and level of dirt and wear. Remove any accessories for a separate cleaning."
+  },
+  {
+   "t": "Stain Treatment",
+   "d": "Dry brushing to gently remove visible dirt and debris. Pre-wash treatment for all visible stains with specialized stain removers. Focus on tough spots for thorough cleaning."
+  },
+  {
+   "t": "Surface Cleaning",
+   "d": "Cleaning of outer surface of the bag using material-specific foam or cream cleanser."
+  },
+  {
+   "t": "Inner Cleaning",
+   "d": "Comprehensive cleaning of insides of the bag for a fresh, odor-free, and spotless finish."
+  },
+  {
+   "t": "Drying",
+   "d": "Air-dry bags in a well-ventilated area, avoiding direct sunlight to prevent warping and odors."
+  },
+  {
+   "t": "Conditioning",
+   "d": "Bag’s surface is gently buffed with cream conditioner to restore suppleness and shine."
+  },
+  {
+   "t": "Quality Check",
+   "d": "Inspect bags to ensure they are clean and in excellent condition. Accessories are re-attached."
+  },
+  {
+   "t": "Packaging",
+   "d": "Bags are packaged in transparent packaging with humidity catchers."
+  }
+ ],
+ "SofaCleaning": [
+  {
+   "t": "Garment Inspection",
+   "d": "Inspect fabric, stains, and colors. Assess fiber type for cleaning needs. Check for potential color bleeding."
+  },
+  {
+   "t": "Stain Removal",
+   "d": "Remove stains with special solvents. Focus on tough spots for thorough cleaning. Pre-wash treatment for all visible stains."
+  },
+  {
+   "t": "Customized Clean",
+   "d": "Use garment-specific cleaning methods. Adjust cleaning techniques per fabric. Ensure thorough, gentle cleaning."
+  },
+  {
+   "t": "Finishing",
+   "d": "Steam iron and add finishing treatments. Apply starch for stiffness if needed. Polish zari and soften fabric. Add a water repellent coat."
+  },
+  {
+   "t": "Quality Check",
+   "d": "Multiple quality checks to ensure top quality and customer satisfaction."
+  }
+ ],
+ "CarpetCleaning": [
+  {
+   "t": "Inspection",
+   "d": "Carefully examine the carpet for damage, stains, or tears and identify the optimal cleaning method."
+  },
+  {
+   "t": "Dry Vacuuming",
+   "d": "Use a combination of steam cleaning and dry vacuuming techniques to remove dirt and debris from the fabric."
+  },
+  {
+   "t": "Stain Treatment",
+   "d": "Speciality upholstery cleaning stain removal treatments done to address hard stains."
+  },
+  {
+   "t": "Surface Cleaning",
+   "d": "Thorough deep cleaning of carpets tailored to the specific fiber blend, achieving a revitalized, stain-free, and refreshed appearance."
+  },
+  {
+   "t": "Air Drying",
+   "d": "Vacuum, pre-treat stains, clean with a solution, vacuum again, and use fans for faster drying."
+  },
+  {
+   "t": "Fabric Protection",
+   "d": "After cleaning, fabric protector is applied to repel stains and spills, enhancing durability and ease of future cleanings."
+  },
+  {
+   "t": "Quality Check",
+   "d": "Inspect the carpet to ensure it is fully clean and in excellent condition."
+  },
+  {
+   "t": "Packaging",
+   "d": "Clean carpets are neatly packaged in transparent packaging with humidity catchers."
+  }
+ ],
+ "CurtainCleaning": [
+  {
+   "t": "Tagging & Sorting",
+   "d": "Curtains are tagged to avoid potential mix-ups."
+  },
+  {
+   "t": "Garment Inspection",
+   "d": "Curtains are inspected for stains, potential color bleeds, snags and tears. Fiber type is assessed to identify appropriate cleaning process."
+  },
+  {
+   "t": "Stain Removal",
+   "d": "Pre-wash treatment for all visible stains with specialized stain removers. Focus on tough spots for thorough cleaning."
+  },
+  {
+   "t": "Customized Clean",
+   "d": "Fabric-specific solvent-based cleaning tailored to fabric type for gentle and thorough care."
+  },
+  {
+   "t": "Finishing",
+   "d": "Finishing treatments like starch, fabric softener, stain repellant, etc., applied as per requirement."
+  },
+  {
+   "t": "Steam Press",
+   "d": "A high-pressure vacuum steam press is done for that crisp and perfect finishing."
+  },
+  {
+   "t": "Quality Check",
+   "d": "Multiple checks to ensure exceptional quality and satisfaction."
+  },
+  {
+   "t": "Packaging",
+   "d": "Flexible packaging options to suit your preference. Choose how you like them folded."
+  }
+ ]
+}
