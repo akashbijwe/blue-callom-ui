@@ -1,69 +1,37 @@
 import Image from "next/image";
-import styles from "./page.module.css";
+import Link from "next/link";
+import { Check, Google, LinkedIn, Sparkle } from "@/components/Icons";
 
-export default function Home() {
+const can = [
+  "Create a breakthrough innovation within days not years",
+  "Get compliance approvals in minutes",
+  "Process orders from proposal to invoice with Agents",
+];
+const steps = ["Register with Social Login", "Complete Your Profile", "Select an Agent or Flight", "Invite your team and partners"];
+
+export default function Login() {
   return (
-    <div className={styles.page}>
-      <main className={styles.main}>
-        <Image
-          className={styles.logo}
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className={styles.intro}>
-          <h1>
-            To get started, edit the{" "}
-            <code className={styles.code}>page.tsx</code> file.
-          </h1>
-          <p>
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
+    <div className="login-page">
+      <section className="hero">
+        <Image src="/logo.png" alt="BlueCallom" width={222} height={47} className="logo-w" priority />
+        <h1>Enterprise <span>AI workflow</span> Solutions</h1>
+        <p>We create Enterprise AI Workflow Solutions, empowering teams to achieve goals that had been impossible before. All BlueCallom solutions work cross-functional and bridge silos. Imagine you can:</p>
+        <ul className="can">{can.map((c) => <li key={c}><Check />{c}</li>)}</ul>
+        <div className="steps">
+          {steps.map((s, i) => <div className="step" key={s}><b>{i + 1}.</b>{s}</div>)}
         </div>
-        <div className={styles.ctas}>
-          <a
-            className={styles.primary}
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className={styles.logo}
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
-            />
-            Deploy Now
-          </a>
-          <a
-            className={styles.secondary}
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+      </section>
+      <section className="login-side">
+        <div className="glass login-card fade-in">
+          <Image src="/logo.png" alt="BlueCallom" width={222} height={47} className="logo" />
+          <h2>Login/Register</h2>
+          <Link href="/dashboard" className="btn btn-social btn-block"><LinkedIn /> Login/Registration with LinkedIn</Link>
+          <Link href="/dashboard" className="btn btn-social btn-block"><Google /> Login/Registration with Google</Link>
+          <Link href="/dashboard" className="link">For Corporate Login</Link>
+          <p className="legal">By continuing, you agree to our <a href="#">Terms of Service</a> and <a href="#">Privacy Policy</a><br />
+            <span className="ai-badge"><Sparkle width={14} height={14} /> BlueCallom is using Artificial Intelligence</span></p>
         </div>
-      </main>
+      </section>
     </div>
   );
 }
