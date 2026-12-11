@@ -3,11 +3,11 @@ import { useEffect, useRef, useState } from "react";
 import { Check, Settings } from "./Icons";
 
 export const BACKGROUNDS = [
-  { id: "aurora", name: "Aurora" },
-  { id: "sunset", name: "Sunset" },
-  { id: "ocean", name: "Ocean" },
-  { id: "lavender", name: "Lavender" },
-  { id: "mint", name: "Mint" },
+  { id: "corporate", name: "Corporate" },
+  { id: "slate", name: "Slate" },
+  { id: "indigo", name: "Indigo" },
+  { id: "emerald", name: "Emerald" },
+  { id: "sand", name: "Sand" },
 ];
 const KEY = "bc-bg";
 
@@ -17,7 +17,7 @@ function apply(id: string) {
 
 export default function BackgroundPicker() {
   const [open, setOpen] = useState(false);
-  const [sel, setSel] = useState("aurora");
+  const [sel, setSel] = useState("corporate");
   const ref = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -34,6 +34,7 @@ export default function BackgroundPicker() {
 
   return (
     <div className="bgpick" ref={ref}>
+      <button className="gear glass" onClick={() => setOpen(!open)} aria-label="Change background" aria-expanded={open}><Settings /></button>
       {open && (
         <div className="glass bgpick-panel fade-in" role="dialog" aria-label="Choose background">
           <div className="bgpick-title">Background</div>
@@ -47,7 +48,6 @@ export default function BackgroundPicker() {
           </div>
         </div>
       )}
-      <button className="gear glass" onClick={() => setOpen(!open)} aria-label="Change background" aria-expanded={open}><Settings /></button>
     </div>
   );
 }

@@ -18,8 +18,8 @@ button, input, select, textarea { font: inherit; color: inherit; }
 ::selection { background: rgba(62,140,255,.25); }
 
 /* ===== background image (switchable) ===== */
-:root { --bg-img: url(/backgrounds/aurora.jpg); }
-.bg-orbs { position: fixed; inset: 0; z-index: -1; background: #eef1fc var(--bg-img) center / cover no-repeat; transition: background-image .4s; }
+:root { --bg-img: url(/backgrounds/corporate.jpg); }
+.bg-orbs { position: fixed; inset: 0; z-index: -1; background: #dfeaff var(--bg-img) center / cover no-repeat; transition: background-image .4s; }
 
 /* ===== glass primitive ===== */
 .glass { position: relative; border-radius: var(--radius);
@@ -281,11 +281,11 @@ textarea.input { resize: vertical; min-height: 110px; }
 @media (max-width: 760px) { .legend { grid-template-columns: repeat(2, 1fr); } .kpis { grid-template-columns: 1fr; } }
 
 /* ===== background picker ===== */
-.bgpick { position: fixed; right: 24px; bottom: 24px; z-index: 60; display: flex; flex-direction: column; align-items: flex-end; gap: 14px; }
+.bgpick { position: fixed; right: 20px; top: 10%; z-index: 60; display: flex; flex-direction: column; align-items: flex-end; gap: 14px; }
 .gear { width: 54px; height: 54px; border-radius: 50%; display: grid; place-items: center; border: 0; cursor: pointer; color: var(--ink); transition: transform .4s; }
 .gear svg { width: 24px; height: 24px; }
 .gear:hover { transform: rotate(90deg) scale(1.06); }
-.bgpick-panel { padding: 18px; width: 340px; border-radius: 26px; background: linear-gradient(135deg, rgba(255,255,255,.9), rgba(255,255,255,.72)); }
+.bgpick-panel { padding: 18px; width: 340px; border-radius: 26px; background: linear-gradient(135deg, rgba(255,255,255,.97), rgba(255,255,255,.92)); }
 .bgpick-title { font-weight: 800; margin-bottom: 14px; }
 .bgpick-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
 .bgpick-grid button { background: none; border: 0; cursor: pointer; text-align: center; }
@@ -296,4 +296,4 @@ textarea.input { resize: vertical; min-height: 110px; }
 .bgpick-grid i svg { width: 14px; height: 14px; }
 .bgpick-grid em { display: block; margin-top: 6px; font-style: normal; font-size: .75rem; font-weight: 600; color: var(--muted); }
 .bgpick-grid .on em { color: var(--ink); }
-@media (max-width: 760px) { .bgpick { bottom: 96px; right: 14px; } .bgpick-panel { width: min(340px, calc(100vw - 28px)); } }
+@media (max-width: 760px) { .bgpick { right: 12px; } .bgpick-panel { width: min(340px, calc(100vw - 28px)); } }

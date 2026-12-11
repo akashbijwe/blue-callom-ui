@@ -11,7 +11,7 @@ export const metadata: Metadata = {
 };
 
 // applies the saved background before first paint
-const initBg = `try{var b=localStorage.getItem("bc-bg");if(b)document.documentElement.style.setProperty("--bg-img","url(/backgrounds/"+b+".jpg)")}catch(e){}`;
+const initBg = `try{var b=localStorage.getItem("bc-bg");if(["corporate","slate","indigo","emerald","sand"].indexOf(b)>-1)document.documentElement.style.setProperty("--bg-img","url(/backgrounds/"+b+".jpg)")}catch(e){}`;
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
