@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import { Help, Home, Logout, Settings, Share } from "./Icons";
 
@@ -10,7 +11,7 @@ export default function ProfileCard() {
       </div>
       <div className="profile-head">
         <div className="profile-name">Shopmate<br />name<small>BlueCallomer</small></div>
-        <div className="avatar">S</div>
+        <div className="avatar"><Image src="/navax-mark.png" alt="Navax AI" width={80} height={84} /></div>
       </div>
       <div className="coins"><small>Balance</small><strong>CC 2,500</strong></div>
       <button className="btn btn-primary btn-block">Create Referral Key</button>

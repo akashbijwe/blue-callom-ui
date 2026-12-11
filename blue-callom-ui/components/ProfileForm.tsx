@@ -1,4 +1,5 @@
 "use client";
+import Image from "next/image";
 import { useState } from "react";
 import { Google, LinkedIn, XIcon } from "./Icons";
 
@@ -36,7 +37,7 @@ export default function ProfileForm() {
           <div className="c12" style={{ textAlign: "center", marginTop: 6 }}><button className="btn btn-primary" style={{ minWidth: 160 }}>Save</button></div>
         </form>
         <div className="side-col">
-          <div className="avatar lg">S</div>
+          <div className="avatar lg"><Image src="/navax-mark.png" alt="Navax AI" width={90} height={95} /></div>
           <button className="btn btn-primary">Edit Photo</button>
           <div className="connect">
             <a href="#"><LinkedIn /> Please connect with LinkedIn</a>

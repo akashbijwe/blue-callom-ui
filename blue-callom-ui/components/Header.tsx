@@ -11,7 +11,7 @@ export default function Header() {
         <div className="coin-pill"><Coins /> CC 2,500</div>
         <Link href="/messages" className="icon-btn" aria-label="Messages"><Mail /></Link>
         <button className="icon-btn" aria-label="Help"><Help /></button>
-        <div className="avatar sm">S</div>
+        <div className="avatar sm"><Image src="/navax-mark.png" alt="Navax AI" width={40} height={42} /></div>
       </div>
     </header>
   );
