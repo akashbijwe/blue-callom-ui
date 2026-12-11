@@ -16,11 +16,11 @@ export default function ProfileForm() {
           <F label="UserName" req cls="c4"><input className="input" defaultValue="Shopmatename" /></F>
           <F label="First Name" req cls="c4"><input className="input" defaultValue="Shopmate" /></F>
           <F label="Last Name" req cls="c4"><input className="input" defaultValue="name" /></F>
-          <F label="City" req cls="c6"><input className="input" placeholder="Please enter city" /></F>
+          <F label="City" req cls="c3"><input className="input" placeholder="Please enter city" /></F>
           <F label="State" cls="c3"><input className="input" placeholder="State" /></F>
           <F label="Post Code" cls="c3"><input className="input" placeholder="Post Code" /></F>
           <F label="Country" req cls="c3"><select className="input" defaultValue="United States"><option>United States</option><option>India</option><option>United Kingdom</option><option>Canada</option></select></F>
-          <F label="Email" req cls="c3"><input className="input" defaultValue="theshopmateplatform@gmail.com" /></F>
+          <F label="Email" req cls="c6"><input className="input" defaultValue="theshopmateplatform@gmail.com" /></F>
           <F label="Title" cls="c3"><input className="input" placeholder="Please enter title" /></F>
           <F label="Mobile Phone" cls="c3"><input className="input" placeholder="-" /></F>
           <F label="LinkedIn URL" req cls="c12"><input className="input" placeholder="Please enter LinkedIn URL" /><span className="hint">e.g. https://www.linkedin.com/...</span></F>

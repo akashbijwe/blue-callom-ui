@@ -6,10 +6,10 @@ export default function ProfileCard() {
     <section className="glass card fade-in">
       <div className="card-title-row" style={{ marginBottom: 18 }}>
         <h2 className="card-title">My Profile</h2>
-        <button className="icon-btn" style={{ width: 34, height: 34 }} aria-label="Share"><Share /></button>
+        <button className="icon-btn" aria-label="Share"><Share /></button>
       </div>
       <div className="profile-head">
-        <div className="profile-name">Shopmate<br />name</div>
+        <div className="profile-name">Shopmate<br />name<small>BlueCallomer</small></div>
         <div className="avatar">S</div>
       </div>
       <div className="coins"><small>Balance</small><strong>CC 2,500</strong></div>
