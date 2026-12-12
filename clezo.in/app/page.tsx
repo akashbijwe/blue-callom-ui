@@ -2,137 +2,128 @@ import Image from "next/image";
 import Link from "next/link";
 import Icon from "@/components/Icon";
 import { CountUp, Reveal } from "@/components/Motion";
-import { BookBar, Centres, CompareToggle, Coupon, Faq, PhoneMock, Pricing, ServiceTabs } from "@/components/Interactive";
-import { APP_ANDROID, APP_IOS, OFFERS, STATS, STEPS, WA } from "@/lib/data";
+import { BookBar, Centres, CompareToggle, Coupon, Faq, PhoneMock, Pricing } from "@/components/Interactive";
+import { Kinetic, ScrollSteps, Spot } from "@/components/Modern";
+import { APP_ANDROID, APP_IOS, OFFERS, PRICES, SERVICES, STEPS, WA } from "@/lib/data";
+
+const WORDS = ["PERC-free", "Hydrocarbon care", "Doorstep pickup", "Thane · Pune", "Zero odour", "Free delivery ₹500+", "Open 7 days"];
 
 export default function Home() {
   return (
     <main>
-      <section className="hero">
-        <div className="wrap hgrid">
-          <div>
-            <span className="pill"><i /> 6 years of eco-safe care · Thane &amp; Pune</span>
-            <h1>Gentle care for <em>cherished</em> memories.</h1>
-            <p className="lead">PERC-free dry cleaning and laundry, picked up and delivered to your door.</p>
+      {/* HERO */}
+      <section className="hx">
+        <div className="aurora"><i className="a1" /><i className="a2" /><i className="a3" /></div>
+        <div className="bubbles">{Array.from({ length: 16 }).map((_, i) => <i key={i} style={{ left: `${(i * 37) % 100}%`, width: 10 + ((i * 13) % 34), height: 10 + ((i * 13) % 34), animationDuration: `${9 + ((i * 5) % 9)}s`, animationDelay: `${-(i * 1.7)}s` }} />)}</div>
+        <div className="wrap hxg">
+          <div className="hx-copy">
+            <span className="hx-pill"><i /> 6 years of eco-safe care · Thane &amp; Pune</span>
+            <h1><Kinetic text="Care, not *chemicals." /></h1>
+            <p className="hx-lead">PERC-free dry cleaning and laundry, collected and delivered to your door.</p>
             <div className="cta">
-              <a className="btn btn-primary" href={WA("Hi Clezo, I would like to claim the 20% off first pickup.")} target="_blank" rel="noreferrer">Claim 20% off first pickup <Icon name="arrow" size={18} /></a>
-              <Link className="btn btn-line" href="/services">Explore services</Link>
+              <a className="btn btn-glow" href={WA("Hi Clezo, I would like to claim the 20% off first pickup.")} target="_blank" rel="noreferrer">Claim 20% off <Icon name="arrow" size={18} /></a>
+              <Link className="btn btn-ghost" href="/services">Explore services</Link>
             </div>
-            <ul className="trustline"><li><Icon name="star" size={16} /> 4.9 rated by 12,000+ households</li><li><Icon name="leaf" size={16} /> 100% PERC-free</li><li><Icon name="clock" size={16} /> Open 7 days, 8 AM – 10 PM</li></ul>
+            <div className="hx-proof"><div className="stars">{[0, 1, 2, 3, 4].map((i) => <Icon key={i} name="star" size={16} fill="currentColor" />)}</div><span><b>4.9</b> from 12,000+ households</span></div>
           </div>
-          <div className="hero-vis">
-            <div className="arch"><Image src="/img/sweaters.webp" alt="Freshly cleaned, neatly folded knitwear" fill priority sizes="(max-width:900px) 90vw, 480px" style={{ objectFit: "cover" }} /></div>
-            <div className="fc f1"><span className="dot" /><div><small>Pickup confirmed</small><b>Tomorrow · 10:00 AM</b></div></div>
-            <div className="fc f2"><Icon name="leaf" /><div><small>Hydrocarbon care</small><b>Zero chemical odour</b></div></div>
-            <div className="fc f3"><b>₹155</b><small>dry cleaning from</small></div>
+          <div className="hx-vis">
+            <svg className="ring" viewBox="0 0 200 200" aria-hidden="true"><defs><path id="c" d="M100 100 m-82 0 a82 82 0 1 1 164 0 a82 82 0 1 1 -164 0" /></defs><text><textPath href="#c">PERC-FREE ✦ ECO-SAFE ✦ DOORSTEP ✦ PERC-FREE ✦ ECO-SAFE ✦ DOORSTEP ✦</textPath></text></svg>
+            <div className="orb"><Image src="/img/sweaters.webp" alt="Freshly cleaned, folded knitwear" fill priority sizes="(max-width:900px) 70vw, 420px" style={{ objectFit: "cover" }} /></div>
+            <Spot tilt className="glass g1"><span className="dot" /><div><small>Pickup confirmed</small><b>Tomorrow · 10:00 AM</b></div></Spot>
+            <Spot tilt className="glass g2"><small>Dry cleaning from</small><b>₹155</b></Spot>
+            <Spot tilt className="glass g3"><Icon name="leaf" /><div><small>Hydrocarbon care</small><b>Zero chemical odour</b></div></Spot>
           </div>
         </div>
+        <div className="giant-marq" aria-hidden="true"><div>{[...WORDS, ...WORDS].map((w, i) => <span key={i}>{w}</span>)}</div></div>
       </section>
 
       <div className="wrap"><Reveal><BookBar /></Reveal></div>
 
-      <section className="stats">
-        <div className="wrap sgrid">{STATS.map((x) => (
-          <Reveal key={x.l}><div className="st"><b>{x.pre ? "₹" : ""}<CountUp to={x.n} suffix={x.s} /></b><span>{x.pre ? "Free pickup above" : x.l}</span></div></Reveal>
-        ))}</div>
-      </section>
-
+      {/* BENTO */}
       <section className="sec">
         <div className="wrap">
-          <Reveal><div className="head"><span className="eyebrow">Six care verticals</span><h2>Complete wardrobe and home care</h2><p>Thoughtful doorstep dry cleaning, laundry by kilo and steam press, tailored for delicate couture, daily wear, footwear and living spaces.</p></div></Reveal>
-          <Reveal delay={100}><ServiceTabs /></Reveal>
-        </div>
-      </section>
-
-      <section className="sec navy">
-        <div className="wrap hgrid">
-          <Reveal>
-            <span className="eyebrow">Why hydrocarbon</span>
-            <h2>Gentler on fabrics. Safer for skin.</h2>
-            <p className="sub">Ordinary dry cleaning relies on harsh petrochemical solvents that strip softness from silk, wool and leather. Clezo uses biodegradable hydrocarbon cleaning designed for modern wardrobes.</p>
-            <ul className="feat">
-              <li><Icon name="leaf" /><div><b>Zero chemical odour</b><span>Clothes return smelling fresh, never like solvents.</span></div></li>
-              <li><Icon name="star" /><div><b>Colour &amp; zari protection</b><span>Lifts haldi, oil and party spills while embroidery stays bright.</span></div></li>
-              <li><Icon name="check" /><div><b>Shrink-free, soft-touch finish</b><span>Controlled-temperature cycles preserve drape and fit.</span></div></li>
-            </ul>
-          </Reveal>
-          <Reveal delay={120}><CompareToggle /></Reveal>
-        </div>
-      </section>
-
-      <section className="sec">
-        <div className="wrap">
-          <Reveal><div className="head"><span className="eyebrow">Simple 3-step doorstep process</span><h2>Fresh clothes without stepping out</h2></div></Reveal>
-          <div className="steps">{STEPS.map((s, i) => (
-            <Reveal key={s.t} delay={i * 100}><div className="step"><span className="n">0{i + 1}</span><h4>{s.t}</h4><p>{s.d}</p></div></Reveal>
-          ))}</div>
-        </div>
-      </section>
-
-      <section className="sec mist">
-        <div className="wrap">
-          <Reveal><div className="head"><span className="eyebrow">Transparent pricing</span><h2>Know what you pay, before you book</h2></div></Reveal>
-          <Reveal delay={100}><Pricing /></Reveal>
-        </div>
-      </section>
-
-      <section className="sec">
-        <div className="wrap">
-          <Reveal><div className="head"><span className="eyebrow">Member rewards</span><h2>Thoughtful savings on every order</h2></div></Reveal>
-          <div className="ogrid">
-            <Reveal><div className="ocard main"><span className="tagx">WELCOME OFFER</span><h3>Your first clean deserves 20% more care</h3><p>New to Clezo? Enjoy 20% off your first eligible order across laundry, dry cleaning and other eligible services.</p><Coupon /><Link href="/offers" className="link">View all offers →</Link></div></Reveal>
-            <div className="osmall">{OFFERS.slice(1).map((o, i) => (
-              <Reveal key={o.t} delay={i * 90}><div className="ocard"><span className="tagx">{o.tag}</span><h4>{o.t}</h4><p>{o.d}</p></div></Reveal>
-            ))}</div>
+          <Reveal><div className="head"><span className="eyebrow">Why Clezo</span><h2>Everything your wardrobe needs, in one place.</h2></div></Reveal>
+          <div className="bento2">
+            <Reveal className="bA"><Spot className="tile tile-w"><span className="tag">The difference</span><h3>Gentler on fabrics. Safer for skin.</h3><p>Ordinary dry cleaning uses harsh petrochemical solvents. Clezo uses biodegradable hydrocarbon cleaning.</p><CompareToggle /></Spot></Reveal>
+            <Reveal className="bB" delay={80}><Spot className="tile tile-c"><b className="bign"><CountUp to={6} suffix="+" /></b><span>years of eco-safe care</span></Spot></Reveal>
+            <Reveal className="bC" delay={120}><Spot className="tile tile-img"><Image src="/img/basket.webp" alt="Laundry basket" fill sizes="25vw" style={{ objectFit: "cover" }} /><span className="cap">Individual wash drums, never mixed</span></Spot></Reveal>
+            <Reveal className="bD" delay={100}><Spot className="tile tile-d"><span className="tag">Transparent pricing</span><ul className="prow">{PRICES.map((p) => <li key={p.n}><span>{p.n}</span><b>{p.p}<small> {p.u}</small></b></li>)}</ul></Spot></Reveal>
+            <Reveal className="bE" delay={60}><Spot className="tile tile-w"><span className="tag">Doorstep in 3 steps</span><div className="mini3">{STEPS.map((s, i) => <div key={s.t}><span>0{i + 1}</span><b>{s.t}</b></div>)}</div></Spot></Reveal>
+            <Reveal className="bF" delay={100}><Spot className="tile tile-m"><Icon name="pin" size={30} /><b className="bign2"><CountUp to={5} /></b><span>neighbourhood centres across Thane &amp; Pune</span></Spot></Reveal>
+            <Reveal className="bG" delay={140}><Spot className="tile tile-o"><span className="tag">Welcome offer</span><b className="bign2">20% off</b><Coupon /></Spot></Reveal>
           </div>
         </div>
       </section>
 
-      <section className="sec navy app">
-        <div className="wrap hgrid">
-          <Reveal>
-            <span className="eyebrow">Clezo mobile app</span>
-            <h2>Your doorstep laundry care, now in your pocket.</h2>
-            <ul className="feat">
-              <li><Icon name="clock" /><div><b>60-second doorstep booking</b><span>Schedule pickups with one tap from home or office.</span></div></li>
-              <li><Icon name="washer" /><div><b>Individual wash drums</b><span>Zero clothes mixing, dedicated drum sanitization.</span></div></li>
-              <li><Icon name="pin" /><div><b>Live garment tracking</b><span>Watch wash, steam press and delivery in real time.</span></div></li>
-            </ul>
-            <div className="cta"><a className="btn btn-primary" href={APP_ANDROID} target="_blank" rel="noreferrer">Google Play</a><a className="btn btn-ghost" href={APP_IOS} target="_blank" rel="noreferrer">App Store</a></div>
-          </Reveal>
-          <Reveal delay={120}><PhoneMock /></Reveal>
-        </div>
-      </section>
-
-      <section className="sec">
+      {/* SERVICES STACK */}
+      <section className="sec dark stackwrap">
         <div className="wrap">
-          <Reveal><div className="head"><span className="eyebrow">Our story</span><h2>Three years of research. One clear vision.</h2></div></Reveal>
-          <div className="tline">
-            {[["2018", "The idea", "A question sparked our journey: why can't garment care be better?"], ["2018–2020", "Research & preparation", "Nearly three years exploring garment-care technologies, machinery and cleaning methods."], ["2020", "First live store", "The Clezo vision became a real customer experience."], ["Today", "Five centres", "Thane West and Pune, trusted by thousands of families every week."]].map(([y, t, d], i) => (
-              <Reveal key={y} delay={i * 90}><div className="tl"><b>{y}</b><h4>{t}</h4><p>{d}</p></div></Reveal>
+          <Reveal><div className="head"><span className="eyebrow">Six care verticals</span><h2>One doorstep. Six kinds of care.</h2></div></Reveal>
+          <div className="stack">
+            {SERVICES.map((s, i) => (
+              <article key={s.slug} className={`sc t${i % 4}`} style={{ ["--i" as string]: i }}>
+                <div className="sc-l">
+                  <span className="sc-n">0{i + 1}</span>
+                  <h3>{s.name}</h3><p>{s.short}</p>
+                  <ul>{s.sections[0].items.slice(0, 3).map((t) => <li key={t}><Icon name="check" size={16} stroke={2.4} />{t}</li>)}</ul>
+                  <div className="sc-f"><div><b>{s.price}</b><small>{s.priceNote}</small></div>
+                    <div className="cta"><Link className="btn btn-glow sm" href={`/services/${s.slug}`}>Details</Link><a className="btn btn-ghost sm" href={WA(`Hi Clezo, I am inquiring about your ${s.name} service.`)} target="_blank" rel="noreferrer">WhatsApp</a></div></div>
+                </div>
+                <div className="sc-r">{s.img ? <Image src={s.img} alt={s.name} fill sizes="(max-width:900px) 90vw, 44vw" style={{ objectFit: "cover" }} /> : <div className="sc-ic"><Icon name={s.icon} size={150} stroke={1} /></div>}</div>
+              </article>
             ))}
           </div>
         </div>
       </section>
 
+      {/* PROCESS + APP */}
+      <section className="sec">
+        <div className="wrap pgx">
+          <div className="pgx-l">
+            <Reveal><span className="eyebrow">Track every step</span><h2>Clean clothes, fully in view.</h2><p className="body">Book in 60 seconds, watch each stage live, and get delivery to your door.</p>
+              <div className="cta"><a className="btn btn-primary" href={APP_ANDROID} target="_blank" rel="noreferrer">Google Play</a><a className="btn btn-line" href={APP_IOS} target="_blank" rel="noreferrer">App Store</a></div></Reveal>
+            <div className="phonewrap"><PhoneMock /></div>
+          </div>
+          <ScrollSteps steps={[...STEPS, { t: "Neatly packed & fresh", d: "Folded or on hangers, sanitised in individual wash drums, never mixed with other households." }]} />
+        </div>
+      </section>
+
+      {/* PRICING */}
       <section className="sec mist">
         <div className="wrap">
-          <Reveal><div className="head"><span className="eyebrow">Find your nearest centre</span><h2>Five neighbourhood stores</h2></div></Reveal>
+          <Reveal><div className="head"><span className="eyebrow">Know before you book</span><h2>Honest prices. Free pickup above ₹500.</h2></div></Reveal>
+          <Reveal delay={100}><Pricing /></Reveal>
+        </div>
+      </section>
+
+      {/* OFFERS */}
+      <section className="sec">
+        <div className="wrap">
+          <Reveal><div className="head"><span className="eyebrow">Member rewards</span><h2>Thoughtful savings on every order.</h2></div></Reveal>
+          <div className="tickets">{OFFERS.map((o, i) => (
+            <Reveal key={o.t} delay={i * 80}><Spot tilt className={`ticket k${i}`}><span className="tk-tag">{o.tag}</span><h4>{o.t}</h4><p>{o.d}</p></Spot></Reveal>
+          ))}</div>
+        </div>
+      </section>
+
+      {/* CENTRES */}
+      <section className="sec mist">
+        <div className="wrap">
+          <Reveal><div className="head"><span className="eyebrow">Find your nearest centre</span><h2>Five neighbourhood stores.</h2></div></Reveal>
           <Reveal delay={100}><Centres light /></Reveal>
         </div>
       </section>
 
+      {/* FAQ */}
       <section className="sec">
-        <div className="wrap narrow">
-          <Reveal><div className="head"><span className="eyebrow">Common fabric care questions</span><h2>Answers, in one place</h2></div><Faq /></Reveal>
-        </div>
+        <div className="wrap narrow"><Reveal><div className="head"><span className="eyebrow">Fabric care questions</span><h2>Answers, in one place.</h2></div><Faq /></Reveal></div>
       </section>
 
-      <section className="cta-band">
-        <div className="wrap">
-          <Reveal><h2>Ready for fresher clothes?</h2><p>Book a free doorstep pickup in under a minute.</p>
-            <div className="cta"><a className="btn btn-white" href={WA("Hi Clezo, I would like to book a doorstep pickup.")} target="_blank" rel="noreferrer">Book on WhatsApp</a><a className="btn btn-ghost" href="tel:7900004333">Call 79000 04333</a></div></Reveal>
-        </div>
+      {/* CTA */}
+      <section className="cta-x">
+        <div className="aurora"><i className="a1" /><i className="a2" /></div>
+        <div className="wrap"><Reveal><h2>Fresher clothes are<br />one message away.</h2><p>Book a free doorstep pickup in under a minute.</p>
+          <div className="cta"><a className="btn btn-glow" href={WA("Hi Clezo, I would like to book a doorstep pickup.")} target="_blank" rel="noreferrer">Book on WhatsApp <Icon name="arrow" size={18} /></a><a className="btn btn-ghost" href="tel:7900004333">Call 79000 04333</a></div></Reveal></div>
       </section>
     </main>
   );

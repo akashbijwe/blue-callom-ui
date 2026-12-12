@@ -15,6 +15,7 @@ export default function Footer() {
         <div><h4>Company</h4><Link href="/about">About us</Link><Link href="/offers">Offers &amp; deals</Link><Link href="/contact">Contact support</Link></div>
         <div><h4>Get in touch</h4><p>Shop no. 4-5-6, near Hill Crest Society, Chithalsar, Manpada, Thane West 400607</p><a href={`tel:${PHONE}`}>{PHONE}, 7021112858</a><a href={`mailto:${EMAIL}`}>{EMAIL}</a><p className="open">Open 7 days · 8 AM – 10 PM</p></div>
       </div>
+      <div className="giant-word" aria-hidden="true">Clezo</div>
       <div className="wrap legal">© 2026 Clezo. All rights reserved. · Demo redesign by Navax AI</div>
     </footer>
   );
