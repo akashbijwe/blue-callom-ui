@@ -1,7 +1,7 @@
 "use client";
 import { useMemo, useState } from "react";
 import Link from "next/link";
-import { CITIES, TOP_CITIES, FAQS, TESTIMONIALS, SERVICES } from "@/lib/data";
+import { CITIES, TOP_CITIES, FAQS, TESTIMONIALS, SERVICES, TIERS } from "@/lib/data";
 
 export function PickupForm({ title = "Schedule free pickup" }: { title?: string }) {
   const [sent, setSent] = useState(false);
@@ -79,9 +79,31 @@ export function Testimonials() {
   const t = TESTIMONIALS[i];
   return (
     <div className="tm">
-      <blockquote key={i} className="fade">“{t.q}”</blockquote>
+      <blockquote key={i} className="fade">{t.q}</blockquote>
       <p><b>{t.n}</b> · {t.r}</p>
       <div className="dots">{TESTIMONIALS.map((_, k) => <button key={k} aria-label={`Review ${k + 1}`} className={k === i ? "dot on" : "dot"} onClick={() => setI(k)} />)}</div>
+    </div>
+  );
+}
+
+export function Savings() {
+  const [spend, setSpend] = useState(3000);
+  const plan = spend >= 6000 ? TIERS[2] : spend >= 2500 ? TIERS[1] : TIERS[0];
+  const save = Math.round((spend * plan.off) / 100);
+  return (
+    <div className="calc">
+      <div>
+        <label htmlFor="sp">Monthly dry cleaning &amp; steam ironing spend</label>
+        <div className="big">₹{spend.toLocaleString("en-IN")}</div>
+        <input id="sp" type="range" min={500} max={12000} step={250} value={spend} onChange={(e) => setSpend(+e.target.value)} />
+        <div className="rng"><span>₹500</span><span>₹12,000</span></div>
+      </div>
+      <div className="res">
+        <span>Best plan for you</span>
+        <h3>{plan.name} · recharge ₹{plan.pay.toLocaleString("en-IN")}</h3>
+        <div className="sv">You could save about <b>₹{save.toLocaleString("en-IN")}</b> a month</div>
+        <small>Estimate at {plan.off}% off. Not applicable on laundry services.</small>
+      </div>
     </div>
   );
 }

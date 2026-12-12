@@ -150,3 +150,22 @@ export const FRANCHISE = {
   ],
   awards: ["Best Laundry Franchise: PTC Award of Excellence in Entrepreneurship by CINET (Milan, 2022). No. 1 laundry brand in India, No. 5 across the globe.", "Centurion Achiever Award by Dry Cleaner's & Launderers Association of India (DLAI)", "Enterprise of the Year (Retail & Apparel), Leaders Awards 2022", "RTC Innovation Award, CINET India Best Practices Awards 2022", "Top 10 Most Promising Startups 2020, Silicon India", "Top 10 Retail Startups 2021, CEO Insights India"],
 };
+
+export const HOME_SERVICES = SERVICES.slice(0, 6);
+
+export const TIERS = [
+  { name: "Value", pay: 2000, off: 10, tag: "Get started" },
+  { name: "Plus", pay: 5000, off: 15, tag: "Most popular", hot: true },
+  { name: "Max", pay: 10000, off: 20, tag: "Best savings" },
+];
+
+export const COMPARE = [
+  "100% garment care-label adherence",
+  "Colour-bleeding proof process",
+  "Zero shrinkage guaranteed",
+  "99% stain removal promise",
+  "Colour restoration for old dark garments",
+  "Whitex technology for 3 shades brighter whites",
+];
+
+export const MARQUEE = ["Hohenstein certified", "Woolmark certified", "Free pickup & delivery", "Separate wash for every customer", "German eco-friendly solutions", "Italian steam ironing", "Flat 20% off on 1st order", "1600+ stores"];

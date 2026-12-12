@@ -1,120 +1,154 @@
 import Image from "next/image";
 import Link from "next/link";
 import Pic from "@/components/Pic";
+import Tiers from "@/components/Tiers";
+import { CountUp, Reveal } from "@/components/Motion";
 import { Faq, PickupForm, Testimonials } from "@/components/Forms";
-import { PROCESS, SERVICES, STATS, TRUST, WHATSAPP, APP_LINK } from "@/lib/data";
+import { COMPARE, HOME_SERVICES, MARQUEE, PROCESS, TRUST, WHATSAPP, APP_LINK } from "@/lib/data";
 
 export default function Home() {
   return (
     <main>
-      <section className="hero">
+      {/* HERO — dark */}
+      <section className="hero2">
         <div className="wrap hgrid">
           <div>
-            <span className="eyebrow">World class · now in India</span>
-            <h1>World-class <em>dry clean</em> &amp; <em className="g">laundry</em> service</h1>
-            <p className="lead">World-renowned machines and German eco-friendly cleaning solutions. Flat 20% off on your first order.</p>
+            <span className="pill">★ India&apos;s largest laundry &amp; dry clean chain</span>
+            <h1>Fresh clothes, <em>picked up</em> free.</h1>
+            <p className="lead">Flat 20% off on your first order.</p>
             <div className="cta">
-              <a className="btn btn-orange" href={WHATSAPP} target="_blank" rel="noreferrer">Chat on WhatsApp</a>
-              <Link className="btn btn-ghost" href="#pickup">Schedule free pickup</Link>
+              <Link className="btn btn-orange" href="#book">Schedule free pickup</Link>
+              <a className="btn btn-ghost" href={WHATSAPP} target="_blank" rel="noreferrer">WhatsApp us</a>
             </div>
-            <ul className="ticks"><li>Hohenstein certified</li><li>Woolmark certified</li><li>Separate wash per customer</li></ul>
           </div>
-          <div className="hvis">
-            <Pic src="/img/Services-offered-at-Tumbledry-scaled-n.jpg" alt="Clean, ironed clothes in a wardrobe" ratio="5/4" cls="round" priority />
-            <div className="float f1"><b>650+</b><span>cities</span></div>
-            <div className="float f2"><b>20% off</b><span>on 1st order</span></div>
+          <div className="hero-art">
+            <span className="blob b-g" /><span className="blob b-o" />
+            <Image src="/img/Drycleaning-laundry-steam-ironing-Packages.webp" alt="Tumbledry team member with a cleaned garment" width={500} height={500} priority className="hero-img" />
+            <div className="chip-f c1"><b>1600+</b> stores</div>
+            <div className="chip-f c2"><b>48 hrs</b> laundry delivery</div>
           </div>
         </div>
       </section>
 
-      <section className="stats"><div className="wrap sgrid">{STATS.map((s) => <div key={s.l}><b>{s.n}</b><span>{s.l}</span></div>)}</div></section>
+      <div className="marq"><div className="marq-in">{[...MARQUEE, ...MARQUEE].map((m, i) => <span key={i}>{m}</span>)}</div></div>
 
-      <section className="sec">
+      {/* STATS — white */}
+      <section className="sec stats2">
+        <div className="wrap sgrid2">
+          {[{ n: 1600, s: "+", l: "Stores" }, { n: 650, s: "+", l: "Cities" }, { n: 80, s: " Lac+", l: "Customers" }, { n: 10, s: " Cr+", l: "Garments cleaned" }].map((x) => (
+            <Reveal key={x.l}><div className="st"><b><CountUp to={x.n} suffix={x.s} /></b><span>{x.l}</span></div></Reveal>
+          ))}
+        </div>
+      </section>
+
+      {/* SERVICES — soft, bento */}
+      <section className="sec soft">
         <div className="wrap">
-          <div className="head"><span className="eyebrow dark">Our expert services</span><h2>One-stop shop for all your cleaning needs</h2></div>
-          <div className="sv-grid">
-            {SERVICES.map((s) => (
-              <Link key={s.slug} href={`/services/${s.slug}`} className="svc">
-                <Pic src={s.img} alt={s.name} ratio="16/10" />
-                <div className="svc-b"><Image src={s.icon} alt="" width={36} height={36} unoptimized /><div><h3>{s.name}</h3><p>{s.short}</p></div></div>
-                <span className="more">Know more →</span>
-              </Link>
+          <Reveal><div className="head split"><div><span className="eyebrow dark">What we clean</span><h2>Six expert services,<br />one doorstep pickup</h2></div><Link href="/services" className="link-arrow">View all services →</Link></div></Reveal>
+          <div className="bento">
+            {HOME_SERVICES.map((s, i) => (
+              <Reveal key={s.slug} delay={i * 60} className={`bt-w b${i + 1}`}>
+                <Link href={`/services/${s.slug}`} className="bt">
+                  <Image src={s.img} alt={s.name} fill sizes="(max-width:900px) 100vw, 40vw" style={{ objectFit: "cover" }} />
+                  <div className="bt-c"><h3>{s.name}</h3><p>{s.short}</p></div>
+                  <span className="arrow">↗</span>
+                </Link>
+              </Reveal>
             ))}
-            <div className="svc cta-card"><h3>Not sure which service?</h3><p>Chat with us and we will arrange a free pickup.</p><a className="btn btn-orange" href={WHATSAPP} target="_blank" rel="noreferrer">Chat on WhatsApp</a></div>
           </div>
         </div>
       </section>
 
-      <section className="sec alt">
+      {/* PROCESS — dark */}
+      <section className="sec dark">
+        <div className="wrap">
+          <Reveal><div className="head"><span className="eyebrow">6-stage process</span><h2>Unmatched garment care,<br />stage by stage</h2></div></Reveal>
+          <div className="timeline">{PROCESS.map((p, i) => (
+            <Reveal key={p.t} delay={i * 70}><div className="tl"><span className="num">0{i + 1}</span><h4>{p.t}</h4><p>{p.d}</p></div></Reveal>
+          ))}</div>
+        </div>
+      </section>
+
+      {/* WHY — white + comparison */}
+      <section className="sec">
         <div className="wrap hgrid">
-          <div>
+          <Reveal>
             <span className="eyebrow dark">Impeccable quality, every time</span>
-            <h2>Global-standard machines and cleaning solutions</h2>
-            <p className="lead dark">Equipped with global standard machines and cleaning solutions to deliver fresh and sparkling clothes, every time.</p>
+            <h2>Global-standard machines. Gentle on every fabric.</h2>
             <div className="trust">{TRUST.map((t) => (
               <div key={t.t} className="tr"><div className="tr-i"><Image src={t.img} alt="" width={56} height={56} style={{ objectFit: "contain" }} /></div><div><b>{t.t}</b><span>{t.d}</span></div></div>
             ))}</div>
-          </div>
-          <Pic src="/img/Impeccable-Dry-Cleaning.webp" alt="Crisp shirt cuff" ratio="4/3" cls="round" />
-        </div>
-      </section>
-
-      <section className="sec" id="process">
-        <div className="wrap">
-          <div className="head"><span className="eyebrow dark">6-stage process</span><h2>Unmatched garment care</h2><p className="lead dark">Specialised machinery and skilled experts for each stage.</p></div>
-          <ol className="steps">{PROCESS.map((p, i) => <li key={p.t}><span>{i + 1}</span><h4>{p.t}</h4><p>{p.d}</p></li>)}</ol>
-        </div>
-      </section>
-
-      <section className="sec delivery">
-        <div className="wrap hgrid">
-          <div>
-            <span className="eyebrow">Free home pickup &amp; delivery</span>
-            <h2>Best laundry &amp; dry clean service, now with free home delivery</h2>
-            <p className="lead">Free pickup and delivery at a time of your convenience. Express delivery is available too.</p>
-            <div className="dgrid">
-              <div className="dcard"><h4>Regular delivery</h4><b>Free</b><ul><li>Laundry: 48 hours</li><li>Dry clean: 72 hours</li><li>Shoe cleaning: 3 to 5 days</li></ul></div>
-              <div className="dcard hot"><h4>Express delivery</h4><b>1.5× charges</b><ul><li>Same-day or next-day</li><li>Selected services</li></ul></div>
+          </Reveal>
+          <Reveal delay={120}>
+            <div className="cmp">
+              <div className="cmp-h"><span /><b>Tumbledry</b><b>Others</b></div>
+              {COMPARE.map((c) => <div key={c} className="cmp-r"><span>{c}</span><i className="y">✓</i><i className="n">✕</i></div>)}
+              <p className="cmp-f">Up to 99% stain removal vs up to 80% elsewhere.</p>
             </div>
-          </div>
-          <Pic src="/img/delivery-van.png" alt="Tumbledry delivery van" ratio="4/3" contain />
+          </Reveal>
         </div>
       </section>
 
-      <section className="sec" id="pickup">
+      {/* DELIVERY — green */}
+      <section className="sec green">
         <div className="wrap hgrid">
-          <div>
-            <span className="eyebrow dark">More reasons to try us</span>
-            <h2>Flat 20% off on your 1st order</h2>
-            <ul className="ticks dark"><li>Attractive membership plans</li><li>Free pick up &amp; drop</li><li>Free softener, cuff &amp; collar cleaning with laundry</li></ul>
-            <Link className="btn btn-green" href="/pricing">Explore pricing &amp; offers</Link>
-          </div>
-          <PickupForm />
+          <Reveal>
+            <span className="eyebrow ink">Free home pickup &amp; delivery</span>
+            <h2>At your door, at a time that suits you.</h2>
+            <div className="dgrid">
+              <div className="dcard2"><small>Regular delivery</small><b>Free</b><ul><li>Laundry · 48 hours</li><li>Dry clean · 72 hours</li><li>Shoe cleaning · 3–5 days</li></ul></div>
+              <div className="dcard2 inv"><small>Express delivery</small><b>1.5× charges</b><ul><li>Same-day or next-day</li><li>Selected services</li></ul></div>
+            </div>
+          </Reveal>
+          <Reveal delay={120}><Pic src="/img/delivery-van.png" alt="Tumbledry delivery van" ratio="4/3" contain /></Reveal>
         </div>
       </section>
 
-      <section className="sec alt">
-        <div className="wrap center">
-          <div className="head"><span className="eyebrow dark">India&apos;s largest laundry &amp; dry cleaning chain</span><h2>Loved by 80 Lac+ customers</h2></div>
-          <Testimonials />
+      {/* MEMBERSHIP — dark gradient */}
+      <section className="sec dark2">
+        <div className="wrap">
+          <Reveal><div className="head center"><span className="eyebrow">Membership plans</span><h2>Recharge once. Save on every order.</h2></div></Reveal>
+          <Reveal delay={100}><Tiers compact /></Reveal>
+          <div className="center" style={{ marginTop: 30 }}><Link className="btn btn-ghost" href="/pricing">See pricing &amp; savings calculator</Link></div>
         </div>
       </section>
 
-      <section className="sec app">
-        <div className="wrap hgrid">
-          <div>
-            <span className="eyebrow">Tumbledry app</span>
-            <h2>Get your clothes cleaned with just a tap</h2>
-            <ul className="ticks"><li>Schedule pickup</li><li>Track order status</li><li>Pay online</li></ul>
-            <a className="btn btn-orange" href={APP_LINK} target="_blank" rel="noreferrer">Download now</a>
-            <p className="muted">Available on Play Store and iOS App Store</p>
-          </div>
-          <Pic src="/img/Tumbledry-Application-1.jpg" alt="Tumbledry mobile app" ratio="4/3" contain />
-        </div>
-      </section>
-
+      {/* TESTIMONIALS — white */}
       <section className="sec">
-        <div className="wrap narrow"><div className="head"><span className="eyebrow dark">FAQs</span><h2>Know more about Tumbledry</h2></div><Faq /></div>
+        <div className="wrap">
+          <Reveal><div className="quote-card"><span className="qm">“</span><Testimonials /><div className="qpic"><Image src="/img/Drycleaning-laundry-steam-ironing-Price-and-cost-list.webp" alt="Happy customer" width={500} height={500} /></div></div></Reveal>
+        </div>
+      </section>
+
+      {/* APP — orange */}
+      <section className="sec orange">
+        <div className="wrap hgrid">
+          <Reveal>
+            <span className="eyebrow ink">Tumbledry app</span>
+            <h2>Get your clothes cleaned with just a tap.</h2>
+            <ul className="ticks ink"><li>Schedule pickup</li><li>Track order status</li><li>Pay online</li></ul>
+            <a className="btn btn-black" href={APP_LINK} target="_blank" rel="noreferrer">Download now</a>
+            <p className="muted ink">Available on Play Store and iOS App Store</p>
+          </Reveal>
+          <Reveal delay={100}><Pic src="/img/Tumbledry-Application-1.jpg" alt="Tumbledry mobile app" ratio="4/3" cls="round" contain /></Reveal>
+        </div>
+      </section>
+
+      {/* FAQ — soft */}
+      <section className="sec soft">
+        <div className="wrap narrow"><Reveal><div className="head center"><span className="eyebrow dark">FAQs</span><h2>Know more about Tumbledry</h2></div><Faq /></Reveal></div>
+      </section>
+
+      {/* BOOK — black */}
+      <section className="sec dark" id="book">
+        <div className="wrap hgrid">
+          <Reveal>
+            <span className="eyebrow">Ready when you are</span>
+            <h2>Flat 20% off on your 1st order.</h2>
+            <p className="lead">Free pickup and drop. Attractive membership plans. We take care of the rest.</p>
+          </Reveal>
+          <Reveal delay={100}><PickupForm /></Reveal>
+        </div>
       </section>
     </main>
   );
