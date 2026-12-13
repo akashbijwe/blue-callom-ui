@@ -1,4 +1,3 @@
-import Image from "next/image";
 import Link from "next/link";
 import { EMAIL, SOCIAL } from "@/lib/data";
 
@@ -11,7 +10,7 @@ export default function Footer() {
     <footer className="ftr">
       <div className="wrap fgrid">
         <div>
-          <span className="flogo"><Image src="/img/logo-full-white.png" alt="E3 Energy Solution" width={1453} height={122} /></span>
+          <span className="flogo wm"><b>E3</b> Energy Solution</span>
           <p>Your trusted remediation partner. We rehabilitate and repurpose steel pipelines by pulling composite pipe through them.</p>
           <div className="soc">{Object.entries(SOCIAL).map(([k, v]) => <a key={k} href={v} target="_blank" rel="noreferrer">{k}</a>)}</div>
         </div>
