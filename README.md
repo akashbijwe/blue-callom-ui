@@ -14,6 +14,7 @@ Redesigned website demos built by [Navax AI](https://navax-ai.com/) for prospect
 | 8 | E3 Energy Solution | [`e3energysolution.com/`](./e3energysolution.com) | [e3energysolution.com](https://www.e3energysolution.com/) | _Not deployed yet_ |
 | 9 | Aerial Vantage | [`aerialvantage.us/`](./aerialvantage.us) | [aerialvantage.us](https://aerialvantage.us/) | _Not deployed yet_ |
 | 10 | Vroom Power | [`vroom-power.com/`](./vroom-power.com) | [vroom-power.com](https://www.vroom-power.com/) | _Not deployed yet_ |
+| 11 | SMARTCharts | [`mysmartcharts.com/`](./mysmartcharts.com) | [mysmartcharts.com](https://www.mysmartcharts.com/) | _Not deployed yet_ |
 
 Other files: [`prospects.xlsx`](./prospects.xlsx) is the prospect list, and [`CLAUDE.md`](./CLAUDE.md) holds the outreach rules.
 
