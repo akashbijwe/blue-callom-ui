@@ -60,8 +60,8 @@ export const FAQS: { c: string; q: string; a: string }[] = [
 export const CITIES = "Ahmedabad,Aligarh,Anantapur,Aurangabad,Ayodhya,Bahraich,Bareilly,Belagavi,Bengaluru,Bhilwara,Bhopal,Bilaspur,Calicut,Chennai,Chittoor,Coimbatore,Dehradun,Erode,Ernakulam,Gonda,Gorakhpur,Gurgaon,Gwalior,Hosapete,Hubli,Hyderabad,Indore,Jabalpur,Jamshedpur,Jaunpur,Kakinada,Kannur,Kanpur,Karnal,Kochi,Kolhapur,Kolkata,Kottayam,Kozhikode,Kumbakonam,Latur,Lucknow,Madurai,Mohali,Moradabad,Mumbai,Mysuru,Nanded,Nashik,Noida,Palakkad,Prayagraj,Pune,Raipur,Ranchi,Shimla,Siliguri,Surat,Thane,Thiruvananthapuram,Thrissur,Tirunelveli,Tiruppur,Udaipur,Varanasi,Visakhapatnam".split(",");
 export const slug = (c: string) => c.toLowerCase().replace(/ /g, "-");
 export const FRANCHISE = [
-  { t: "Proven brand", d: "India's largest laundry and dry cleaning chain with 350+ stores in 100+ cities." },
-  { t: "Training and support", d: "Operational training and guidance so your store runs the Fabrico way." },
-  { t: "Technology", d: "App-based pickup scheduling and order tracking, built into every store." },
-  { t: "Room to grow", d: "A national goal of 1,000 stores, with small-city markets opening fast." },
+  { i: "store", t: "Proven brand", d: "India's largest laundry and dry cleaning chain with 350+ stores in 100+ cities." },
+  { i: "cap", t: "Training and support", d: "Operational training and guidance so your store runs the Fabrico way." },
+  { i: "chip", t: "Technology", d: "App-based pickup scheduling and order tracking, built into every store." },
+  { i: "growth", t: "Room to grow", d: "A national goal of 1,000 stores, with small-city markets opening fast." },
 ];

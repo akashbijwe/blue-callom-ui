@@ -128,7 +128,7 @@ export function ContactForm({ topic = "" }: { topic?: string }) {
     <form className="cform" onSubmit={send}>
       <div className="two"><input required placeholder="Your name" value={f.name} onChange={u("name")} /><input required placeholder="Phone number" inputMode="tel" value={f.phone} onChange={u("phone")} /></div>
       <input required placeholder="City" value={f.city} onChange={u("city")} />
-      <textarea rows={4} required placeholder="How can we help?" value={f.msg} onChange={u("msg")} />
+      <textarea rows={3} required placeholder="How can we help?" value={f.msg} onChange={u("msg")} />
       <button className="btn btn-primary" type="submit">Send on WhatsApp <Icon name="arrow" size={18} /></button>
     </form>
   );

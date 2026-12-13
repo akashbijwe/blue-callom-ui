@@ -209,14 +209,17 @@ h1{font-size:clamp(2.4rem,5.4vw,4.4rem)}h2{font-size:clamp(1.8rem,3.3vw,2.7rem);
 .srow h3{font-size:2rem;margin:10px 0}.srow p{color:var(--muted);margin-bottom:16px}
 
 /* contact */
-.cgrid{display:grid;grid-template-columns:1fr 1fr;gap:34px}
-.cform{display:grid;gap:14px;background:#fff;border:1.5px solid var(--line);border-radius:26px;padding:30px;box-shadow:var(--sh)}.cform .two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.cgrid{display:grid;grid-template-columns:1fr 1fr;gap:34px;align-items:start}
+.cform{display:grid;align-content:start;gap:10px;background:#fff;border:1.5px solid var(--line);border-radius:26px;padding:30px;box-shadow:var(--sh)}.cform .two{display:grid;grid-template-columns:1fr 1fr;gap:10px}.cform input,.cform textarea{padding:9px 14px;font-size:.95rem;border-radius:10px}.cform textarea{min-height:0}.cform .btn{padding:12px 22px}
 .cinfo{display:grid;gap:14px;align-content:start}
 .ci{display:flex;gap:16px;align-items:center;background:#fff;border:1.5px solid var(--line);border-radius:20px;padding:20px;transition:transform .2s,box-shadow .2s}.ci:hover{transform:translateY(-3px);box-shadow:var(--sh)}
 .ci svg{flex:none;width:48px;height:48px;padding:12px;border-radius:14px;background:var(--mint2);color:var(--g)}.ci b{display:block}.ci small{color:var(--muted)}
 .fgrid3{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
 .blog{border:1.5px solid var(--line);border-radius:var(--r);overflow:hidden;background:#fff;transition:transform .25s,box-shadow .25s}.blog:hover{transform:translateY(-5px);box-shadow:var(--sh)}
-.blog .bi{position:relative;aspect-ratio:2/1}.blog h4{padding:18px 20px;font-size:1rem}
+.blog .bi{position:relative;aspect-ratio:16/9;display:flex;align-items:center;padding:0 26px;color:rgba(255,255,255,.9);overflow:hidden}
+.bi.g1{background:linear-gradient(135deg,var(--g),var(--mint))}.bi.g2{background:linear-gradient(135deg,var(--gd),var(--g2))}.bi.g3{background:linear-gradient(135deg,var(--rose),#d98a9a)}
+.bt-tag{position:absolute;left:20px;top:16px;background:rgba(255,255,255,.2);border-radius:999px;padding:4px 12px;font-size:.72rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase}
+.bimg{position:absolute;right:10px;bottom:-18px;width:46%;height:auto;filter:drop-shadow(0 12px 16px rgba(0,0,0,.25));transition:transform .3s}.blog:hover .bimg{transform:translateY(-8px) rotate(-3deg)}.blog h4{padding:18px 20px;font-size:1rem}
 
 /* footer */
 .ftr{background:var(--gd);color:rgba(255,255,255,.72);padding:80px 0 0;overflow:hidden}
