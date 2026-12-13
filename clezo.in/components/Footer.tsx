@@ -2,6 +2,10 @@ import Image from "next/image";
 import Link from "next/link";
 import { EMAIL, PHONE, SERVICES, SOCIAL } from "@/lib/data";
 
+const NAVAX = (
+  <a href="https://navax-ai.com/" target="_blank" rel="noopener" style={{ fontWeight: 700, textDecoration: "underline", textUnderlineOffset: 3 }}>Navax AI</a>
+);
+
 export default function Footer() {
   return (
     <footer className="ftr">
@@ -16,7 +20,7 @@ export default function Footer() {
         <div><h4>Get in touch</h4><p>Shop no. 4-5-6, near Hill Crest Society, Chithalsar, Manpada, Thane West 400607</p><a href={`tel:${PHONE}`}>{PHONE}, 7021112858</a><a href={`mailto:${EMAIL}`}>{EMAIL}</a><p className="open">Open 7 days · 8 AM – 10 PM</p></div>
       </div>
       <div className="giant-word" aria-hidden="true">Clezo</div>
-      <div className="wrap legal">© 2026 Clezo. All rights reserved. · Demo redesign by Navax AI</div>
+      <div className="wrap legal">© 2026 Clezo. All rights reserved. · Demo redesign by {NAVAX}</div>
     </footer>
   );
 }
