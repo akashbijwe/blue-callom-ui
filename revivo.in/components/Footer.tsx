@@ -2,6 +2,10 @@ import Image from "next/image";
 import Link from "next/link";
 import { ADDRESS, EMAIL, PHONE, PHONE_FMT, SERVICES, SOCIAL } from "@/lib/data";
 
+const NAVAX = (
+  <a href="https://navax-ai.com/" target="_blank" rel="noopener" style={{ fontWeight: 700, textDecoration: "underline", textUnderlineOffset: 3 }}>Navax AI</a>
+);
+
 export default function Footer() {
   return (
     <footer className="ftr">
@@ -16,7 +20,7 @@ export default function Footer() {
         <div><h4>Get in touch</h4><p>{ADDRESS}</p><a href={`tel:${PHONE}`}>{PHONE_FMT}</a><a href={`mailto:${EMAIL}`}>{EMAIL}</a><p>Mon to Sun, 10 AM to 8 PM</p></div>
       </div>
       <div className="giant-word" aria-hidden="true">Revivo</div>
-      <div className="wrap legal">© 2026 Revivo, a product of Vikhush Enterprises Private Limited. · Demo redesign by Navax AI</div>
+      <div className="wrap legal">© 2026 Revivo, a product of Vikhush Enterprises Private Limited. · Demo redesign by {NAVAX}</div>
     </footer>
   );
 }

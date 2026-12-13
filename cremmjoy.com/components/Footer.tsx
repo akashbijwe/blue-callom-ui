@@ -2,6 +2,10 @@ import Image from "next/image";
 import Link from "next/link";
 import { ADDRESS, EMAIL, PHONE, SOCIAL, TEL } from "@/lib/data";
 
+const NAVAX = (
+  <a href="https://navax-ai.com/" target="_blank" rel="noopener" style={{ fontWeight: 700, textDecoration: "underline", textUnderlineOffset: 3 }}>Navax AI</a>
+);
+
 export default function Footer() {
   return (
     <footer className="ftr">
@@ -16,7 +20,7 @@ export default function Footer() {
         <div><h4>Cremmjoy Inc.</h4><p>{ADDRESS}</p><a href={`tel:${TEL}`}>{PHONE}</a><a href={`mailto:${EMAIL}`}>{EMAIL}</a></div>
       </div>
       <div className="giant-word" aria-hidden="true">Cremmjoy</div>
-      <div className="wrap legal">© 2026 Cremmjoy Inc. · Demo redesign by Navax AI</div>
+      <div className="wrap legal">© 2026 Cremmjoy Inc. · Demo redesign by {NAVAX}</div>
     </footer>
   );
 }

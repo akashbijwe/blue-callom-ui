@@ -2,6 +2,10 @@ import Image from "next/image";
 import Link from "next/link";
 import { APP, EMAIL, PHONE, PHONE_FMT, SERVICES, SOCIAL } from "@/lib/data";
 
+const NAVAX = (
+  <a href="https://navax-ai.com/" target="_blank" rel="noopener" style={{ fontWeight: 700, textDecoration: "underline", textUnderlineOffset: 3 }}>Navax AI</a>
+);
+
 export default function Footer() {
   return (
     <footer className="ftr">
@@ -16,7 +20,7 @@ export default function Footer() {
         <div><h4>Get in touch</h4><p>Fabrico Cleaning Solutions Pvt Ltd, Kakrola, New Delhi 110078</p><a href={`tel:${PHONE}`}>{PHONE_FMT}</a><a href={`mailto:${EMAIL}`}>{EMAIL}</a></div>
       </div>
       <div className="giant-word" aria-hidden="true">Fabrico</div>
-      <div className="wrap legal">© 2026 Fabrico Cleaning Solutions Private Limited. · Demo redesign by Navax AI</div>
+      <div className="wrap legal">© 2026 Fabrico Cleaning Solutions Private Limited. · Demo redesign by {NAVAX}</div>
     </footer>
   );
 }

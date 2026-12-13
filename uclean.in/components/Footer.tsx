@@ -23,7 +23,7 @@ export default function Footer() {
             </ul>
           </div>
         </div>
-        <div className="bottom"><span>© 2025 UClean. All rights reserved</span><span>Privacy Policy · Terms and conditions</span></div>
+        <div className="bottom"><span>© 2025 UClean. All rights reserved</span><span>Privacy Policy · Terms and conditions · Demo redesign by <a href="https://navax-ai.com/" target="_blank" rel="noopener" style={{ fontWeight: 700, textDecoration: "underline", textUnderlineOffset: 3 }}>Navax AI</a></span></div>
       </div>
     </footer>
   );
