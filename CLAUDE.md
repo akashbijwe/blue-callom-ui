@@ -21,3 +21,8 @@ Short form (forms, WhatsApp): "I'm Amol from Navax AI. We build websites, apps a
 ## Repo conventions
 - One Next.js folder per client, deployed to Vercel with that folder as root directory.
 - No PR unless asked. Commit trailers: Co-Authored-By and Claude-Session as given by the session; no model identifiers in commit messages.
+
+## For every new client demo (do this automatically)
+1. Footer: include "Demo redesign by Navax AI" with "Navax AI" linking to https://navax-ai.com/ (new tab, rel="noopener").
+2. README: add a row to the table in the root `README.md` with the client name, folder, old website link and new website (demo) link. If the Vercel link is not known yet, write "_Not deployed yet_" and fill it in as soon as the user shares it (the user pastes the live link when sending PageSpeed numbers; update the README then, in the same turn as writing the outreach).
+3. Commit and push both with the demo.
