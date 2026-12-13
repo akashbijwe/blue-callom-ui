@@ -110,3 +110,28 @@ export function NotesToVisual() {
     </div>
   );
 }
+
+/* Crisp, live hero cards (no raster screenshots) */
+export function HeroCards() {
+  const [on, setOn] = useState(false);
+  useState(() => { if (typeof window !== "undefined") requestAnimationFrame(() => setTimeout(() => setOn(true), 300)); });
+  const vals = GOALS.map((g) => (on ? g.series[4] : 0));
+  const W = 200, H = 60;
+  const pts = GOALS[1].series.map((v, i) => `${(i / (N - 1)) * W},${H - (v / 100) * H}`).join(" ");
+  return (
+    <>
+      <div className="hc hc-rings">
+        <div className="hc-h"><b>Patient overview</b><span className="live"><i /> Sample</span></div>
+        <div className="hc-r">{GOALS.map((g, n) => <div key={g.id}><Ring v={vals[n]} color={g.color} label={g.name} /><span>{g.name}</span></div>)}</div>
+      </div>
+      <div className="hc hc-line">
+        <div className="hc-h"><b>Therapy progression</b></div>
+        <svg viewBox={`0 0 ${W} ${H + 6}`} aria-hidden="true">
+          {GOALS.map((g) => <polyline key={g.id} fill="none" stroke={g.color} strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" points={g.series.map((v, i) => `${(i / (N - 1)) * W},${H - (v / 100) * H}`).join(" ")} className="spark" />)}
+          <polyline points={pts} fill="none" stroke="none" />
+        </svg>
+      </div>
+      <div className="hc hc-ai"><Ico name="activity" size={18} /> <div><b>AI summary</b><span>Approaching discharge readiness</span></div></div>
+    </>
+  );
+}

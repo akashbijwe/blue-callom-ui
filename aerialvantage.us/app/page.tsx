@@ -34,7 +34,7 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="sec dark">
+      <section className="sec dark" id="planner">
         <div className="wrap">
           <Reveal className="mp-head">
             <div><span className="eyebrow light">FLOE · Mission planning</span><h2 className="h2"><Kinetic text="Plan a mission. *Right here.*" /></h2></div>

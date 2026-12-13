@@ -5,19 +5,16 @@ import { CompareToggle, PullDemo } from "@/components/Interactive";
 import Icon from "@/components/Icon";
 import { CountUp, Reveal } from "@/components/Motion";
 import { Kinetic, ScrollSteps, Spot } from "@/components/Modern";
-import { LOCATIONS, SERVICES, STEPS, WHY } from "@/lib/data";
+import { LOCATIONS, SERVICES, STEPS, TICK, WHY } from "@/lib/data";
 
 export default function Home() {
   return (
     <>
       <HeroSlider />
 
-      <section className="strip">
-        <div className="wrap strip-g">
-          <div><b>3″–20″</b><span>composite pipe sizes</span></div>
-          <div><b>~2 mi</b><span>pulled per pass</span></div>
-          <div><b>US + Canada</b><span>regulatory approval, per E3</span></div>
-          <div><b>On & offshore</b><span>proven repeatedly</span></div>
+      <section className="tick" aria-label="Key facts">
+        <div className="tick-t">
+          {[...TICK, ...TICK].map(([b, s], n) => <div key={n} className="tick-i" aria-hidden={n >= TICK.length}><i /><b>{b}</b><span>{s}</span></div>)}
         </div>
       </section>
 
@@ -90,7 +87,7 @@ export default function Home() {
             <p className="lead dk">Negligible surface and community disturbance. E3 notes that the Canadian Province of BC acknowledges a 75% reduction in carbon emissions compared to replacement.</p>
             <Link className="btn btn-d" href="/about#esg">Read more</Link>
           </Reveal>
-          <Reveal delay={120}><div className="big"><b><CountUp to={75} suffix="%" /></b><span>lower carbon emissions vs. replacement (BC, as cited by E3)</span></div></Reveal>
+          <Reveal delay={120}><div className="big"><span className="big-ic"><Icon name="leaf" size={36} /></span><b><CountUp to={75} suffix="%" /></b><span>lower carbon emissions vs. replacement (BC, as cited by E3)</span></div></Reveal>
         </div>
       </section>
 
@@ -99,9 +96,9 @@ export default function Home() {
           <Reveal>
             <span className="eyebrow">Locations</span>
             <h2 className="h2"><Kinetic text="Crews across *Canada and the US." /></h2>
-            <ul className="chips">{LOCATIONS.map((l) => <li key={l}><Icon name="pin" /> {l}</li>)}</ul>
+            <p className="lead">Offices and operations on both sides of the border, ready to mobilize.</p>
           </Reveal>
-          <Reveal delay={100}><div className="photo"><Image src="/img/locations.jpg" alt="Map of E3 office and operations locations" fill sizes="(max-width:900px) 100vw, 50vw" style={{ objectFit: "cover", objectPosition: "top" }} /></div></Reveal>
+          <Reveal delay={100}><div className="locphoto"><Image src="/img/ili.jpg" alt="E3 pulling unit being prepared on site" fill sizes="(max-width:900px) 100vw, 50vw" style={{ objectFit: "cover" }} /><ul className="loc-chips">{LOCATIONS.map((l) => <li key={l}><Icon name="pin" size={18} /> {l}</li>)}</ul></div></Reveal>
         </div>
       </section>
 

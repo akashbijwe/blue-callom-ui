@@ -14,7 +14,7 @@ export default function Header() {
   return (
     <header className={`hdr ${sc ? "sc" : ""}`}>
       <div className="nav">
-        <Link href="/" className="brand" onClick={() => setOpen(false)}><Image src="/img/logo-full.png" alt="E3 Energy Solution" width={1460} height={550} priority /></Link>
+        <Link href="/" className="brand" onClick={() => setOpen(false)}><Image src="/img/logo-full.png" alt="E3 Energy Solution" width={1453} height={122} priority /></Link>
         <nav className={open ? "links open" : "links"}>
           {NAV.map(([n, h]) => <Link key={h} href={h} className={path === h ? "act" : ""} onClick={() => setOpen(false)}>{n}</Link>)}
           <Link className="btn btn-g sm" href="/contact?i=budget" onClick={() => setOpen(false)}>Get budget pricing</Link>

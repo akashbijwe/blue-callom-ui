@@ -33,15 +33,15 @@ export default function Page() {
             <p className="lead dk">Transporting energy is still needed. Pipe in pipe means negligible surface and community disturbance, and existing pipelines, even abandoned ones, can be repurposed.</p>
             <ul className="chips">{REPURPOSE.map((r) => <li key={r}><Icon name="check" /> {r}</li>)}</ul>
           </Reveal>
-          <Reveal delay={120}><div className="big"><b><CountUp to={75} suffix="%" /></b><span>lower carbon emissions vs. replacement (BC, as cited by E3)</span></div></Reveal>
+          <Reveal delay={120}><div className="big"><span className="big-ic"><Icon name="leaf" size={36} /></span><b><CountUp to={75} suffix="%" /></b><span>lower carbon emissions vs. replacement (BC, as cited by E3)</span></div></Reveal>
         </div>
       </section>
 
       <section className="sec">
         <div className="wrap split">
           <Reveal><span className="eyebrow">Locations</span><h2 className="h2"><Kinetic text="Offices and *operations." /></h2>
-            <ul className="chips col">{LOCATIONS.map((l) => <li key={l}><Icon name="pin" /> {l}</li>)}</ul></Reveal>
-          <Reveal delay={100}><div className="photo"><Image src="/img/locations.jpg" alt="Map of E3 locations" fill sizes="(max-width:900px) 100vw, 50vw" style={{ objectFit: "cover", objectPosition: "top" }} /></div></Reveal>
+            <p className="lead">Offices and operations on both sides of the border, ready to mobilize.</p></Reveal>
+          <Reveal delay={100}><div className="locphoto"><Image src="/img/apart2.jpg" alt="E3 field crew on site" fill sizes="(max-width:900px) 100vw, 50vw" style={{ objectFit: "cover" }} /><ul className="loc-chips">{LOCATIONS.map((l) => <li key={l}><Icon name="pin" size={18} /> {l}</li>)}</ul></div></Reveal>
         </div>
       </section>
 

@@ -1,11 +1,11 @@
 import Image from "next/image";
 import Link from "next/link";
 import Ico from "@/components/Ico";
-import { NotesToVisual, PatientDemo } from "@/components/Demo";
+import { HeroCards, NotesToVisual, PatientDemo } from "@/components/Demo";
 import { RoleTabs } from "@/components/Interactive";
 import { Kinetic, ScrollSteps, Spot } from "@/components/Modern";
 import { CountUp, Reveal } from "@/components/Motion";
-import { BENEFITS, FEATURES, NSF_URL, STATS, STEPS } from "@/lib/data";
+import { BAND, BENEFITS, FEATURES, NSF_URL, STATS, STEPS } from "@/lib/data";
 
 export default function Home() {
   return (
@@ -21,15 +21,15 @@ export default function Home() {
             <ul className="hero-trust"><li><Ico name="shield" size={18} /> HIPAA</li><li><Ico name="lock" size={18} /> SOC 2</li><li><Ico name="check" size={18} stroke={2.4} /> NSF award</li></ul>
           </div>
           <div className="hero-vis">
-            <div className="mock"><Image src="/img/mockup.png" alt="SMARTCharts on laptop, tablet and phone" width={1165} height={534} priority sizes="(max-width:900px) 92vw, 640px" /></div>
-            <span className="fc fc1"><i style={{ background: "#67c7c1" }} /> Strength core <b>36.7%</b></span>
-            <span className="fc fc2"><i style={{ background: "#df5066" }} /> Pain control <b>40.8%</b></span>
-            <span className="fc fc3"><i style={{ background: "#faa61b" }} /> Flexibility <b>28.9%</b></span>
+            <div className="hv-photo"><Image src="/img/rehab.jpg" alt="Patient in robotic-assisted rehabilitation therapy" fill sizes="(max-width:900px) 92vw, 560px" priority style={{ objectFit: "cover", objectPosition: "40% 50%" }} /></div>
+            <HeroCards />
           </div>
         </div>
       </section>
 
-      <section className="sec">
+      <section className="band" aria-label="Trust and compliance"><div className="band-t">{[...BAND, ...BAND].map((b, n) => <span key={n} aria-hidden={n >= BAND.length}><i />{b}</span>)}</div></section>
+
+      <section className="sec dk dots">
         <div className="wrap split">
           <Reveal>
             <span className="eyebrow">The problem</span>
@@ -40,20 +40,20 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="sec tint">
+      <section className="sec">
         <div className="wrap">
           <Reveal><span className="eyebrow">What you get</span><h2 className="h2"><Kinetic text="Rehabilitation data, *made simple.*" /></h2></Reveal>
-          <div className="feats">
+          <div className="bento">
             {FEATURES.map((f, n) => (
-              <Reveal key={f.t} delay={n * 80}>
-                <Spot className="fcard" tilt><span className="fi" style={{ background: f.c }}><Ico name={f.i} size={24} /></span><h3>{f.t}</h3><p>{f.d}</p></Spot>
+              <Reveal key={f.t} delay={n * 80} className={`bt bt${n + 1}`}>
+                <Spot className="bcard2" tilt><span className="bn">0{n + 1}</span><span className="fi2"><Ico name={f.i} size={28} /></span><h3>{f.t}</h3><p>{f.d}</p></Spot>
               </Reveal>
             ))}
           </div>
         </div>
       </section>
 
-      <section className="sec">
+      <section className="sec aqua">
         <div className="wrap">
           <Reveal className="head2"><div><span className="eyebrow">Try it</span><h2 className="h2"><Kinetic text="Scrub through a *patient&apos;s recovery.*" /></h2></div>
             <p className="lead">Drag the session slider, click a ring to filter a goal, hover the chart. Sample data only.</p></Reveal>
@@ -61,7 +61,7 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="sec navy">
+      <section className="sec dk stat-sec">
         <div className="wrap">
           <Reveal><span className="eyebrow lt">Results reported by SMARTCharts</span><h2 className="h2"><Kinetic text="Faster. *More confident.* Useful." /></h2></Reveal>
           <div className="stats">{STATS.map((s, n) => <Reveal key={s.l} delay={n * 90}><div className="stat"><b><CountUp to={s.v} suffix={s.s} /></b><span>{s.l}</span></div></Reveal>)}</div>
@@ -80,7 +80,7 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="sec tint">
+      <section className="sec dk dots">
         <div className="wrap split">
           <Reveal><span className="eyebrow">How it works</span><h2 className="h2"><Kinetic text="From buried notes to *one clear page.*" /></h2><ScrollSteps steps={STEPS} /></Reveal>
           <Reveal delay={100}><div className="photo"><Image src="/img/ehr.png" alt="EHR pages transformed into a SMARTCharts visualization" fill sizes="(max-width:900px) 100vw, 45vw" style={{ objectFit: "contain", padding: 18, background: "#fff" }} /></div></Reveal>

@@ -55,7 +55,7 @@ export function MarketBars() {
           </li>
         ))}
       </ul>
-      <div className="mk-d" key={a}><span>${MARKETS[a].v}B market</span><h3>{MARKETS[a].k}</h3><p>{MARKETS[a].d}</p><small>Market sizes as published by Vroom Power.</small></div>
+      <div className="mk-d" key={a}><span className="mk-big"><Ico name={MARKETS[a].i} size={44} stroke={1.5} /></span><span>${MARKETS[a].v}B market</span><h3>{MARKETS[a].k}</h3><p>{MARKETS[a].d}</p><small>Market sizes as published by Vroom Power.</small></div>
     </div>
   );
 }

@@ -48,3 +48,9 @@ export const WHY = [
 export const TURNKEY = ["Budgetary pricing", "Material selection", "Flow characteristics", "Scoping & process", "Detailed cost estimates", "Timing", "Permitting & approvals"];
 export const LOCATIONS = ["Canada Office", "Canada Operations", "US Office", "US Operations"];
 export const REPURPOSE = ["Carbon capture", "Hydrogen transport", "Abandoned lines given a second life"];
+
+export const TICK: [string, string][] = [
+  ["3″–20″", "composite pipe sizes"], ["~2 mi", "pulled per pass"], ["US + Canada", "regulatory approval, per E3"], ["On & offshore", "proven repeatedly"],
+  ["As high as steel", "pressure ratings"], ["Corrosion-proof", "impervious composite pipe"], ["No new easements", "existing pipe is the carrier"], ["Un-piggable lines", "tethered, cleaned, inspected"],
+  ["75% lower", "carbon vs. replacement (BC, per E3)"], ["Fully rated", "on its own, host-independent"], ["Certified", "fitting installers, all major makers"], ["One stop", "budget price to return to service"],
+];

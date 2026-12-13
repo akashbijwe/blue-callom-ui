@@ -49,3 +49,5 @@ export const COMMITMENTS = [
 ];
 
 export const SAFEGUARDS = ["PHI encrypted in transit and at rest", "Role-based access with multi-factor authentication", "Business Associate Agreements", "Monitoring, testing and staff training", "Hosted on Microsoft Azure, data stored mainly in the US", "Annual review by a Privacy & Compliance Officer"];
+
+export const BAND = ["HIPAA", "SOC 2", "NSF award", "PHI encrypted in transit and at rest", "Role-based access with MFA", "Business Associate Agreements", "Embedded in your EHR", "Hosted on Microsoft Azure", "One page, admission to discharge"];

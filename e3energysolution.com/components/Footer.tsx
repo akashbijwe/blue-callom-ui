@@ -11,7 +11,7 @@ export default function Footer() {
     <footer className="ftr">
       <div className="wrap fgrid">
         <div>
-          <span className="flogo"><Image src="/img/logo-full-white.png" alt="E3 Energy Solution" width={1460} height={550} /></span>
+          <span className="flogo"><Image src="/img/logo-full-white.png" alt="E3 Energy Solution" width={1453} height={122} /></span>
           <p>Your trusted remediation partner. We rehabilitate and repurpose steel pipelines by pulling composite pipe through them.</p>
           <div className="soc">{Object.entries(SOCIAL).map(([k, v]) => <a key={k} href={v} target="_blank" rel="noreferrer">{k}</a>)}</div>
         </div>
