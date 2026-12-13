@@ -388,3 +388,14 @@ a.cway:hover{border-color:var(--cyan);box-shadow:var(--sh);transform:translateX(
 @media(max-width:600px){.bento2,.tickets,.mini3,.prow{grid-template-columns:1fr}.bA,.bB,.bC,.bD,.bE,.bF,.bG{grid-column:auto}.bign{font-size:4.4rem}.ss li{padding-bottom:70px}}
 
 .tile .coupon{grid-template-columns:1fr}.tile .coupon b{font-size:1.4rem}.giant-word{font-size:34vw}
+
+/* ===== smooth-scroll fixes: no animated blur, no backdrop-filter over moving content ===== */
+.aurora i{filter:none;animation:none;opacity:1}
+.aurora .a1{width:900px;height:900px;right:-300px;top:-360px;background:radial-gradient(circle,rgba(0,174,230,.55),transparent 62%)}
+.aurora .a2{width:800px;height:800px;left:-320px;top:60px;background:radial-gradient(circle,rgba(18,184,134,.4),transparent 62%)}
+.aurora .a3{width:700px;height:700px;left:35%;top:25%;background:radial-gradient(circle,rgba(2,132,199,.4),transparent 62%)}
+.hx-pill{backdrop-filter:none;background:rgba(255,255,255,.1)}
+.glass{backdrop-filter:none;background:rgba(14,52,72,.72)}
+.hdr .nav,.hdr.sc .nav{backdrop-filter:none;background:rgba(255,255,255,.95)}
+.ring,.orb,.giant-marq>div{will-change:transform}
+.hx,.giant-marq{contain:paint}

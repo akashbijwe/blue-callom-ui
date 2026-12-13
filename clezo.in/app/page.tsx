@@ -14,7 +14,6 @@ export default function Home() {
       {/* HERO */}
       <section className="hx">
         <div className="aurora"><i className="a1" /><i className="a2" /><i className="a3" /></div>
-        <div className="bubbles">{Array.from({ length: 16 }).map((_, i) => <i key={i} style={{ left: `${(i * 37) % 100}%`, width: 10 + ((i * 13) % 34), height: 10 + ((i * 13) % 34), animationDuration: `${9 + ((i * 5) % 9)}s`, animationDelay: `${-(i * 1.7)}s` }} />)}</div>
         <div className="wrap hxg">
           <div className="hx-copy">
             <span className="hx-pill"><i /> 6 years of eco-safe care · Thane &amp; Pune</span>
