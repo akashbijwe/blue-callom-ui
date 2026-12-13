@@ -85,9 +85,17 @@ export function PatentGrid() {
   const list = PATENTS.filter((p) => r === "All" || p.r === r);
   return (
     <div>
-      <div className="fcats">{regions.map((x) => <button key={x} className={x === r ? "on" : ""} onClick={() => setR(x)}>{x}</button>)}</div>
-      <div className="pgrid">{list.map((p) => <div key={p.n} className="pat"><span className="chip">{p.r}</span><h4>{p.t}</h4><p>{p.n}</p><Icon name="award" size={28} /></div>)}</div>
-      <p className="muted" style={{ textAlign: "center", marginTop: 22 }}>Additional US and international patents pending. Federally and internationally registered trademark No. 8346010.</p>
+      <div className="pstats"><div><b>{PATENTS.length}</b><span>Patents listed</span></div><div><b>{regions.length - 1}</b><span>Jurisdictions</span></div><div><b>+</b><span>More patents pending</span></div></div>
+      <div className="fcats">{regions.map((x) => <button key={x} className={x === r ? "on" : ""} onClick={() => setR(x)}>{x === "All" ? "All regions" : x}</button>)}</div>
+      <div className="pgrid">{list.map((p, i) => (
+        <article key={p.num} className="pat" data-r={p.r} style={{ animationDelay: `${i * 60}ms` }}>
+          <b className="pat-wm" aria-hidden="true">{p.r}</b>
+          <div className="pat-top"><span className="pat-r"><Icon name="globe" size={15} />{p.reg}</span><span className="pat-ic"><Icon name="award" size={22} /></span></div>
+          <h4>{p.t}</h4>
+          <div className="pat-foot"><small>{p.k}</small><code>{p.num}</code></div>
+        </article>
+      ))}</div>
+      <p className="muted" style={{ textAlign: "center", marginTop: 26 }}>Additional US and international patents pending. Federally and internationally registered trademark No. 8346010.</p>
     </div>
   );
 }
@@ -122,6 +130,26 @@ export function StatBlock() {
       <div className="st"><b><CountUp to={180} /></b><span>Year-old freezing process, replaced</span></div>
       <div className="st"><b><CountUp to={6} /></b><span>Patents listed across US, EU, China and Japan</span></div>
       <div className="st"><b><CountUp to={0} /></b><span>Disassembly required</span></div>
+    </div>
+  );
+}
+
+export function DragCompare() {
+  const [v, setV] = useState(55);
+  return (
+    <div className="dc">
+      <div className="dc-new">
+        <span className="dc-tag">Cremmjoy</span>
+        <h3>Pour. Freeze. Serve.</h3>
+        <ul>{COMPARE.neu.slice(0, 4).map((t) => <li key={t}><Icon name="check" size={18} />{t}</li>)}</ul>
+      </div>
+      <div className="dc-old" style={{ clipPath: `inset(0 ${100 - v}% 0 0)` }}>
+        <span className="dc-tag">Conventional</span>
+        <h3>Disassemble. Clean. Sanitise. Repeat.</h3>
+        <ul>{COMPARE.old.slice(0, 4).map((t) => <li key={t}><i>✕</i>{t}</li>)}</ul>
+      </div>
+      <div className="dc-handle" style={{ left: `${v}%` }}><span><Icon name="arrow" size={16} /></span></div>
+      <input className="dc-range" type="range" min={8} max={92} value={v} onChange={(e) => setV(+e.target.value)} aria-label="Drag to compare conventional machines with Cremmjoy" />
     </div>
   );
 }

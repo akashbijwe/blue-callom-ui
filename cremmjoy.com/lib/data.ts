@@ -22,12 +22,12 @@ export const PRODUCTS = [
   { k: "Daiquiris & slush", c: "#d8f3c9", c2: "#8fd66b", d: "Swap from dessert to drinks in minutes and open up new revenue." },
 ];
 export const PATENTS = [
-  { r: "US", t: "Frozen Confection Machine", n: "Patent No. 12,336,550" },
-  { r: "US", t: "Frozen Confection Machines and Apparatus for Mixing with Heat Transfer", n: "Patent No. 12,745,783" },
-  { r: "China", t: "Frozen Confection Machine", n: "ZL202080026942.0" },
-  { r: "Japan", t: "Frozen Confection Machine", n: "Patent No. 7920323" },
-  { r: "Europe", t: "Frozen Confection Machines and Apparatus for Mixing with Heat Transfer", n: "EP4171254 (validated in the EU and UK)" },
-  { r: "Europe", t: "Frozen Fluid Mixing and Dispensing Apparatus and Process", n: "EP4631360" },
+  { r: "US", reg: "United States", t: "Frozen Confection Machine", num: "12,336,550", k: "Patent No." },
+  { r: "US", reg: "United States", t: "Frozen Confection Machines and Apparatus for Mixing with Heat Transfer", num: "12,745,783", k: "Patent No." },
+  { r: "CN", reg: "China", t: "Frozen Confection Machine", num: "ZL202080026942.0", k: "Patent" },
+  { r: "JP", reg: "Japan", t: "Frozen Confection Machine", num: "7920323", k: "Patent No." },
+  { r: "EU", reg: "Europe (EU & UK)", t: "Frozen Confection Machines and Apparatus for Mixing with Heat Transfer", num: "EP4171254", k: "Validated in the EU and UK" },
+  { r: "EU", reg: "Europe", t: "Frozen Fluid Mixing and Dispensing Apparatus and Process", num: "EP4631360", k: "European patent" },
 ];
 export const TEAM = [
   { n: "Dr. Jason Hugenroth", r: "Founder & CEO", img: "hugenroth", b: "PhD in Mechanical Engineering with around 60 US and international patents. Founded Cremmjoy in 2019." },

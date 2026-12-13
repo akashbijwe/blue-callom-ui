@@ -1,52 +1,39 @@
 import Image from "next/image";
 import Link from "next/link";
 import Icon from "@/components/Icon";
-import { CompareToggle, Faq, ProductTabs, RoiCalc, StatBlock } from "@/components/Interactive";
+import HeroSlider from "@/components/HeroSlider";
+import { DragCompare, Faq, ProductTabs, RoiCalc, StatBlock } from "@/components/Interactive";
 import { Kinetic, ScrollSteps, Spot } from "@/components/Modern";
 import { Reveal } from "@/components/Motion";
 import { STEPS, TEAM } from "@/lib/data";
 
+const MQ = ["No disassembly", "No cleaning", "Safer soft serve", "Switch flavours in minutes", "Patented", "More uptime"];
+
 export default function Home() {
   return (
     <main>
-      <section className="hero">
-        <div className="wrap hgrid">
-          <div>
-            <span className="pill"><i /> Patented soft serve technology</span>
-            <h1><Kinetic text="Perfect soft serve. No *hassles." /></h1>
-            <p className="lead">Soft-serve and frozen-drink machines that need no disassembly and no cleaning. Safer product, more uptime, more revenue.</p>
-            <div className="cta"><Link className="btn btn-primary" href="/contact?i=machine">I want Cremmjoy <Icon name="arrow" size={18} /></Link><Link className="btn btn-line" href="/technology">See how it works</Link></div>
-            <ul className="trustline"><li><Icon name="shield" size={17} />US &amp; international patents</li><li><Icon name="check" size={17} />Member: MAFSI · FEDA · NAICA</li></ul>
-          </div>
-          <div className="hero-vis">
-            <div className="orb" />
-            <div className="mach"><Image src="/img/machine.webp" alt="Cremmjoy Gen 3 soft serve machine" fill sizes="(max-width:900px) 70vw,380px" priority style={{ objectFit: "cover" }} /></div>
-            <div className="conec"><Image src="/img/cone.webp" alt="Cremmjoy vanilla soft serve cone" fill sizes="200px" style={{ objectFit: "cover" }} /></div>
-            <div className="fc f1"><Icon name="shield" /><span><small>Disassembly</small><b>None required</b></span></div>
-            <div className="fc f2"><Icon name="bolt" /><span><small>Flavour change</small><b>In minutes</b></span></div>
-            <svg className="ring" viewBox="0 0 140 140" aria-hidden="true"><defs><path id="c" d="M70 70m-52 0a52 52 0 1 1 104 0a52 52 0 1 1-104 0" /></defs><text><textPath href="#c">PATENTED · NO CLEANING · NO TEARDOWN ·</textPath></text></svg>
-            <span className="ring-dot"><Icon name="swirl" size={34} /></span>
-          </div>
-        </div>
-      </section>
+      <section className="hero2"><HeroSlider /></section>
+
+      <div className="marq" aria-hidden="true"><div className="marq-t">{[...MQ, ...MQ, ...MQ].map((t, i) => <span key={i}>{t}<i /></span>)}</div></div>
 
       <section className="assoc">
         <div className="wrap"><span>Proud member of</span><div className="alogos"><Image src="/img/mafsi.png" alt="MAFSI" width={180} height={63} /><Image src="/img/feda.png" alt="FEDA" width={180} height={74} /><Image src="/img/naica.png" alt="North American Ice Cream Association" width={180} height={60} /></div></div>
       </section>
 
       <section className="sec">
-        <div className="wrap split">
-          <Reveal>
-            <span className="eyebrow">The problem</span><h2>Conventional machines are a daily chore</h2>
-            <p className="muted-l">Traditional soft-serve machines use a 180-year-old freezing process. They must be disassembled, cleaned and sanitised regularly to prevent microbial and allergen contamination, costing time, product and sales.</p>
-            <ul className="feat">
-              <li><Icon name="clock" /><div><b>Less downtime</b><span>No teardown means more hours serving customers.</span></div></li>
-              <li><Icon name="dollar" /><div><b>Lower cost</b><span>Cut cleaning labour, supplies and wasted product.</span></div></li>
-              <li><Icon name="shield" /><div><b>Safer to eat</b><span>The mix never touches the machine&apos;s mechanical parts.</span></div></li>
-            </ul>
-          </Reveal>
-          <Reveal delay={120}><CompareToggle /></Reveal>
+        <div className="wrap">
+          <Reveal><div className="head"><span className="eyebrow">Why Cremmjoy</span><h2>Conventional machines are a daily chore. Not anymore.</h2><p>Traditional soft serve uses a 180-year-old freezing process that must be disassembled, cleaned and sanitised regularly. Cremmjoy ends the routine.</p></div></Reveal>
+          <div className="bento">
+            <Spot className="bx b1"><span className="bx-k">Yearly cleaning cost</span><b className="bx-big">$10,000<i>+</i></b><p>per conventional machine, in labour, supplies, wasted product and lost sales. Cremmjoy eliminates it.</p></Spot>
+            <Spot className="bx b2"><svg className="gear" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="10" /><path d="M32 6v8M32 50v8M6 32h8M50 32h8M13.600 13.600l5.600 5.600M44.800 44.800l5.600 5.600M13.600 50.400l5.600-5.600M44.800 19.200l5.600-5.600" /><path className="slash" d="M8 56L56 8" /></svg><h4>No disassembly</h4><p>No teardown. Ever.</p></Spot>
+            <Spot className="bx b3"><Icon name="shield" size={34} /><h4>Safer to eat</h4><p>Mix never touches mechanical parts.</p></Spot>
+            <Spot className="bx b4"><div className="chips">{["Vanilla", "Strawberry", "Frozen yogurt", "Slush", "Daiquiri", "Blue raspberry"].map((c, i) => <em key={c} style={{ animationDelay: `${i * 0.5}s` }}>{c}</em>)}</div><h4>Switch in minutes</h4><p>Ice cream, frozen yogurt and frozen beverages from one machine.</p></Spot>
+          </div>
         </div>
+      </section>
+
+      <section className="sec">
+        <div className="wrap narrow"><Reveal><div className="head"><span className="eyebrow">See the difference</span><h2>Drag to compare</h2></div></Reveal><Reveal><DragCompare /></Reveal></div>
       </section>
 
       <section className="sec dark">
@@ -62,11 +49,11 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="sec ice">
+      <section className="sec ice" id="menu">
         <div className="wrap"><Reveal><div className="head"><span className="eyebrow">One machine, endless menus</span><h2>Soft serve, yogurt, frozen drinks</h2><p>Switch mix types in minutes and serve more of what your customers want.</p></div></Reveal><Reveal><ProductTabs /></Reveal></div>
       </section>
 
-      <section className="sec">
+      <section className="sec" id="savings">
         <div className="wrap"><Reveal><div className="roi-wrap"><RoiCalc /></div></Reveal></div>
       </section>
 
