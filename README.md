@@ -11,6 +11,7 @@ Redesigned website demos built by [Navax AI](https://navax-ai.com/) for prospect
 | 5 | Fabrico | [`fabrico.in/`](./fabrico.in) | [fabrico.in](https://fabrico.in/) | [fabricoin.vercel.app](https://fabricoin.vercel.app/) |
 | 6 | Revivo | [`revivo.in/`](./revivo.in) | [revivo.in](https://revivo.in/) | [revivoin.vercel.app](https://revivoin.vercel.app/) |
 | 7 | Cremmjoy | [`cremmjoy.com/`](./cremmjoy.com) | [cremmjoy.com](https://www.cremmjoy.com/) | [cremmjoycom.vercel.app](https://cremmjoycom.vercel.app/) |
+| 8 | E3 Energy Solution | [`e3energysolution.com/`](./e3energysolution.com) | [e3energysolution.com](https://www.e3energysolution.com/) | _Not deployed yet_ |
 
 Other files: [`prospects.xlsx`](./prospects.xlsx) is the prospect list, and [`CLAUDE.md`](./CLAUDE.md) holds the outreach rules.
 
