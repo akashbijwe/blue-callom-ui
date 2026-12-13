@@ -4,7 +4,7 @@ Redesigned website demos built by [Navax AI](https://navax-ai.com/) for prospect
 
 | # | Client | Folder | Old website | New website (demo) |
 |---|--------|--------|-------------|--------------------|
-| 1 | BlueCallom | [`blue-callom-ui/`](./blue-callom-ui) | [bluecallom.com](https://bluecallom.com/) | [blue-callom-ui.vercel.app](https://blue-callom-ui.vercel.app/) |
+| 1 | BlueCallom | [`blue-callom-ui/`](./blue-callom-ui) | [bluecallom.ai](https://bluecallom.ai/) | [blue-callom-ui.vercel.app](https://blue-callom-ui.vercel.app/) |
 | 2 | UClean | [`uclean.in/`](./uclean.in) | [uclean.in](https://uclean.in/) | [ucleanin.vercel.app](https://ucleanin.vercel.app/) |
 | 3 | Tumbledry | [`tumbledry.in/`](./tumbledry.in) | [tumbledry.in](https://tumbledry.in/) | [tumbledryin.vercel.app](https://tumbledryin.vercel.app/) |
 | 4 | Clezo | [`clezo.in/`](./clezo.in) | [clezo.in](https://clezo.in/) | _Not deployed yet_ |
