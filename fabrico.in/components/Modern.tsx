@@ -6,9 +6,7 @@ export function Kinetic({ text, className = "" }: { text: string; className?: st
   return (
     <span className={className} aria-label={text.replace(/\*/g, "")}>
       {text.split(" ").map((w, i) => (
-        <span key={i} className="kw" aria-hidden="true">
-          <span className={w.startsWith("*") ? "hl" : ""} style={{ animationDelay: `${120 + i * 90}ms` }}>{w.replace("*", "")}</span>{" "}
-        </span>
+        <span key={i}><span className="kw" aria-hidden="true"><span className={w.startsWith("*") ? "hl" : ""} style={{ animationDelay: `${120 + i * 90}ms` }}>{w.replace("*", "")}</span></span>{" "}</span>
       ))}
     </span>
   );
