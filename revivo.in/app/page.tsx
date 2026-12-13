@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import HeroSlider from "@/components/HeroSlider";
 import Icon from "@/components/Icon";
 import { BookBar, Calculator, Faq, Reviews } from "@/components/Interactive";
 import { Kinetic, ScrollSteps, Spot } from "@/components/Modern";
@@ -12,23 +13,7 @@ export default function Home() {
   const mq = [...MQ, ...MQ, ...MQ, ...MQ];
   return (
     <main>
-      <section className="hero rhero">
-        <div className="wrap hgrid">
-          <div>
-            <span className="pill"><i /> Free pickup &amp; drop · Open 7 days</span>
-            <h1><Kinetic text="Spotless clothes, *revived." /></h1>
-            <p className="lead">Adorning your style with spotless clothes. Dry cleaning and laundry at the most affordable prices, picked up and delivered to your door.</p>
-            <div className="cta"><a className="btn btn-primary" href={WA("Hi Revivo, I would like to book a pickup.")} target="_blank" rel="noreferrer">Book now <Icon name="arrow" size={18} /></a><Link className="btn btn-ghost" href="/pricing">See pricing</Link></div>
-            <ul className="trustline"><li><Icon name="check" size={16} />German machinery</li><li><Icon name="check" size={16} />Organic chemicals</li><li><Icon name="check" size={16} />Bio-compostable packing</li></ul>
-          </div>
-          <div className="hero-vis">
-            <div className="arch"><Image src="/img/laundry.webp" alt="Revivo laundry service" fill sizes="(max-width:900px) 90vw,460px" priority style={{ objectFit: "cover" }} /></div>
-            <div className="fc f1"><Icon name="gift" /><span><small>First dry clean</small><b>20% OFF</b></span></div>
-            <div className="fc f2"><Icon name="sparkle" /><span><small>Shoe care</small><b>25% OFF</b></span></div>
-            <Image className="scoot" src="/img/scooter.png" alt="" width={190} height={131} />
-          </div>
-        </div>
-      </section>
+      <section className="hero rhero"><HeroSlider /></section>
 
       <div className="wrap"><BookBar /></div>
 
