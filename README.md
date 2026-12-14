@@ -11,10 +11,10 @@ Redesigned website demos built by [Navax AI](https://navax-ai.com/) for prospect
 | 5 | Fabrico | [`fabrico.in/`](./fabrico.in) | [fabrico.in](https://fabrico.in/) | [fabricoin.vercel.app](https://fabricoin.vercel.app/) |
 | 6 | Revivo | [`revivo.in/`](./revivo.in) | [revivo.in](https://revivo.in/) | [revivoin.vercel.app](https://revivoin.vercel.app/) |
 | 7 | Cremmjoy | [`cremmjoy.com/`](./cremmjoy.com) | [cremmjoy.com](https://www.cremmjoy.com/) | [cremmjoycom.vercel.app](https://cremmjoycom.vercel.app/) |
-| 8 | E3 Energy Solution | [`e3energysolution.com/`](./e3energysolution.com) | [e3energysolution.com](https://www.e3energysolution.com/) | _Not deployed yet_ |
-| 9 | Aerial Vantage | [`aerialvantage.us/`](./aerialvantage.us) | [aerialvantage.us](https://aerialvantage.us/) | _Not deployed yet_ |
-| 10 | Vroom Power | [`vroom-power.com/`](./vroom-power.com) | [vroom-power.com](https://www.vroom-power.com/) | _Not deployed yet_ |
-| 11 | SMARTCharts | [`mysmartcharts.com/`](./mysmartcharts.com) | [mysmartcharts.com](https://www.mysmartcharts.com/) | _Not deployed yet_ |
+| 8 | E3 Energy Solution | [`e3energysolution.com/`](./e3energysolution.com) | [e3energysolution.com](https://www.e3energysolution.com/) | [e3energysolutioncom.vercel.app](https://e3energysolutioncom.vercel.app/) |
+| 9 | Aerial Vantage | [`aerialvantage.us/`](./aerialvantage.us) | [aerialvantage.us](https://aerialvantage.us/) | [aerialvantageus.vercel.app](https://aerialvantageus.vercel.app/) |
+| 10 | Vroom Power | [`vroom-power.com/`](./vroom-power.com) | [vroom-power.com](https://www.vroom-power.com/) | [vroom-powercom.vercel.app](https://vroom-powercom.vercel.app/) |
+| 11 | SMARTCharts | [`mysmartcharts.com/`](./mysmartcharts.com) | [mysmartcharts.com](https://www.mysmartcharts.com/) | [mysmartchartscom.vercel.app](https://mysmartchartscom.vercel.app/) |
 
 Other files: [`prospects.xlsx`](./prospects.xlsx) is the prospect list, and [`CLAUDE.md`](./CLAUDE.md) holds the outreach rules.
 
