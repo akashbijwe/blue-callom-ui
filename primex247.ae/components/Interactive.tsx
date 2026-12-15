@@ -1,5 +1,6 @@
 "use client";
 import Image from "next/image";
+import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import Ico from "./Ico";
 import { SERVICES, SITE, STEPS } from "@/lib/data";
@@ -17,53 +18,58 @@ export function Ripple() {
   return null;
 }
 
-const HERO = [["/img/h1.jpg", "Bright modern living room"], ["/img/h2.jpg", "Open-plan renovated lounge"], ["/img/h3.jpg", "Luxury bathroom renovation"]];
-export function HeroStage() {
-  const [i, setI] = useState(0); const [hold, setHold] = useState(false); const ref = useRef<HTMLDivElement>(null);
-  useEffect(() => { if (hold || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return; const t = setTimeout(() => setI((v) => (v + 1) % HERO.length), 5200); return () => clearTimeout(t); }, [i, hold]);
-  const move = (e: React.MouseEvent) => { const el = ref.current; if (!el) return; const r = el.getBoundingClientRect(); el.style.setProperty("--px", String((e.clientX - r.left) / r.width - 0.5)); el.style.setProperty("--py", String((e.clientY - r.top) / r.height - 0.5)); };
+/* Service index: big editorial list with a live image preview */
+export function ServiceIndex() {
+  const [a, setA] = useState(0); const [o, setO] = useState<number | null>(null);
   return (
-    <div className="hs" ref={ref} onMouseMove={move} onMouseEnter={() => setHold(true)} onMouseLeave={() => setHold(false)}>
-      <div className="hs-card">
-        {HERO.map(([src, alt], n) => <div key={src} className={`hs-sl ${n === i ? "on" : ""}`} aria-hidden={n !== i}><Image src={src} alt={alt} fill sizes="(max-width:900px) 92vw, 640px" priority={n === 0} style={{ objectFit: "cover" }} /></div>)}
-        <div className="hs-bars">{HERO.map(([s], n) => <button key={s} aria-label={`Slide ${n + 1}`} className={n === i ? "on" : n < i ? "done" : ""} onClick={() => setI(n)}><i /></button>)}</div>
+    <div className="si">
+      <ol className="si-l">
+        {SERVICES.map((s, n) => (
+          <li key={s.id} className={`${n === a ? "on" : ""} ${o === n ? "open" : ""}`} onMouseEnter={() => setA(n)}>
+            <button onClick={() => { setA(n); setO(o === n ? null : n); }} aria-expanded={o === n}>
+              <small>{String(n + 1).padStart(2, "0")}</small><b>{s.name}</b><span><Ico name="plus" size={20} stroke={2.4} /></span>
+            </button>
+            <div className="si-d"><div>
+              <div className="si-m"><Image src={s.img} alt={s.name} width={600} height={400} /></div>
+              <p>{s.lead}</p><ul>{s.items.map((x) => <li key={x}>{x}</li>)}</ul>
+              <Link className="si-q" href="/contact#quote">Get a quote <Ico name="arrow" size={16} /></Link>
+            </div></div>
+          </li>))}
+      </ol>
+      <div className="si-p" aria-hidden="true">
+        {SERVICES.map((s, n) => <div key={s.id} className={n === a ? "on" : ""}><Image src={s.img} alt="" fill sizes="(max-width:1000px) 0px, 520px" style={{ objectFit: "cover" }} /></div>)}
+        <div className="si-c"><small>{String(a + 1).padStart(2, "0")} / {String(SERVICES.length).padStart(2, "0")}</small><b>{SERVICES[a].name}</b></div>
       </div>
-      <div className="hs-photo"><Image src="/img/kitchen.jpg" alt="Renovated kitchen" fill sizes="220px" style={{ objectFit: "cover" }} /></div>
-      <div className="hs-chip ca"><span><Ico name="award" size={18} /></span><div><b>25+ years</b><small>in pools & landscaping</small></div></div>
-      <div className="hs-chip cb"><span><Ico name="shield" size={18} /></span><div><b>Free quotation</b><small>for every project</small></div></div>
     </div>
   );
 }
 
-/* Service explorer: pick services, build a quote request */
-export function ServiceExplorer() {
-  const [a, setA] = useState(0); const [pick, setPick] = useState<string[]>([]);
+/* Project planner: property + services -> quote request */
+const PROPS = ["Villa", "Apartment", "Office", "Restaurant / cafe", "Retail / hotel", "Other"];
+export function Planner() {
+  const [prop, setProp] = useState(PROPS[0]); const [pick, setPick] = useState<string[]>([]);
   const [f, setF] = useState({ name: "", phone: "", notes: "" });
   const set = (k: string, v: string) => setF((o) => ({ ...o, [k]: v }));
-  const s = SERVICES[a];
   const toggle = (x: string) => setPick((p) => (p.includes(x) ? p.filter((y) => y !== x) : [...p, x]));
-  const send = () => { window.location.href = `mailto:${SITE.email}?subject=${encodeURIComponent("Quote request: " + (pick.slice(0, 3).join(", ") || "renovation"))}&body=${encodeURIComponent(`Services: ${pick.join(", ") || "-"}\nProject notes: ${f.notes || "-"}\n\nName: ${f.name || "-"}\nPhone: ${f.phone || "-"}`)}`; };
+  const step = (prop ? 1 : 0) + (pick.length ? 1 : 0) + (f.name && f.phone ? 1 : 0);
+  const send = () => { window.location.href = `mailto:${SITE.email}?subject=${encodeURIComponent(`Quote request: ${prop}`)}&body=${encodeURIComponent(`Property: ${prop}\nServices: ${pick.join(", ") || "-"}\nNotes: ${f.notes || "-"}\n\nName: ${f.name || "-"}\nPhone: ${f.phone || "-"}`)}`; };
   return (
-    <div className="sx">
-      <div className="sx-tabs" role="tablist" aria-label="Service categories">
-        {SERVICES.map((x, n) => <button key={x.id} role="tab" aria-selected={n === a} className={n === a ? "on" : ""} onClick={() => setA(n)} onMouseEnter={() => setA(n)}><Ico name={x.ic} size={20} /><span>{x.name}</span></button>)}
-      </div>
-      <div className="sx-main">
-        <div className="sx-card" key={s.id}>
-          <div className="sx-ph"><Image src={s.img} alt={s.name} fill sizes="(max-width:900px) 92vw, 520px" style={{ objectFit: "cover" }} /></div>
-          <div className="sx-b">
-            <h3>{s.name}</h3><p>{s.lead}</p>
-            <div className="chips">{s.items.map((x) => <button key={x} className={pick.includes(x) ? "on" : ""} onClick={() => toggle(x)}>{pick.includes(x) ? <Ico name="check" size={14} stroke={3} /> : <Ico name="plus" size={14} />}{x}</button>)}</div>
-            <small className="hint">Tap the items you are interested in to add them to your quote request.</small>
-          </div>
+    <div className="pl">
+      <div className="pl-prog"><i style={{ width: `${(step / 3) * 100}%` }} /></div>
+      <div className="pl-g">
+        <div>
+          <h3><em>01</em> What are we working on?</h3>
+          <div className="chips">{PROPS.map((x) => <button key={x} className={prop === x ? "on" : ""} onClick={() => setProp(x)}>{x}</button>)}</div>
+          <h3><em>02</em> What do you need?</h3>
+          <div className="chips">{SERVICES.map((x) => <button key={x.id} className={pick.includes(x.name) ? "on" : ""} onClick={() => toggle(x.name)}>{pick.includes(x.name) && <Ico name="check" size={14} stroke={3} />}{x.name}</button>)}</div>
         </div>
-        <aside className="sx-q">
-          <h3>Your quote request <span>{pick.length}</span></h3>
-          {pick.length ? <ul className="chips2">{pick.map((b) => <li key={b}>{b}<button aria-label={`Remove ${b}`} onClick={() => toggle(b)}><Ico name="x" size={12} /></button></li>)}</ul> : <p className="td-e">Select services on the left to build your request.</p>}
-          <label className="fld">Tell us about the project<textarea rows={3} value={f.notes} onChange={(e) => set("notes", e.target.value)} placeholder="Location, size, timeline…" /></label>
+        <div className="pl-f">
+          <h3><em>03</em> How do we reach you?</h3>
           <div className="two"><label className="fld">Name<input value={f.name} onChange={(e) => set("name", e.target.value)} /></label><label className="fld">Phone<input value={f.phone} onChange={(e) => set("phone", e.target.value)} /></label></div>
+          <label className="fld">Project notes<textarea rows={3} value={f.notes} onChange={(e) => set("notes", e.target.value)} placeholder="Location, size, timeline…" /></label>
+          <div className="pl-s"><span>{prop}</span>{pick.slice(0, 3).map((x) => <span key={x}>{x}</span>)}{pick.length > 3 && <span>+{pick.length - 3}</span>}</div>
           <button className="btn btn-m" onClick={send}>Send request <Ico name="arrow" size={18} /></button>
-        </aside>
+        </div>
       </div>
     </div>
   );

@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Ico from "@/components/Ico";
-import { ContactForm, ServiceExplorer } from "@/components/Interactive";
+import { ContactForm, Planner } from "@/components/Interactive";
 import { Reveal } from "@/components/Motion";
 import { PageHero } from "@/components/Sections";
 import { SITE } from "@/lib/data";
@@ -20,7 +20,7 @@ export default function Contact() {
         </div></Reveal>
         <Reveal delay={100}><div className="cbox"><h3>Request a free quote</h3><ContactForm /></div></Reveal>
       </div></section>
-      <section className="sec cream"><div className="wrap"><Reveal className="head"><span className="eyebrow dk">Or build your request</span><h2 className="h2">Pick the services you need</h2></Reveal><Reveal><ServiceExplorer /></Reveal></div></section>
+      <section className="sec cream"><div className="wrap"><Reveal className="head"><span className="eyebrow dk">Project planner</span><h2 className="h2">Plan your project in three steps</h2></Reveal><Reveal><Planner /></Reveal></div></section>
     </main>
   );
 }
