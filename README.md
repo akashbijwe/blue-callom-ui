@@ -4,10 +4,10 @@ Redesigned website demos built by [Navax AI](https://navax-ai.com/) for prospect
 
 | # | Client | Folder | Old website | New website (demo) |
 |---|--------|--------|-------------|--------------------|
-| 1 | BlueCallom | [`blue-callom-ui/`](./blue-callom-ui) | [bluecallom.com](https://bluecallom.com/) | [blue-callom-ui.vercel.app](https://blue-callom-ui.vercel.app/) |
+| 1 | BlueCallom | [`blue-callom-ui/`](./blue-callom-ui) | [bluecallom.ai](https://bluecallom.ai/) | [blue-callom-ui.vercel.app](https://blue-callom-ui.vercel.app/) |
 | 2 | UClean | [`uclean.in/`](./uclean.in) | [uclean.in](https://uclean.in/) | [ucleanin.vercel.app](https://ucleanin.vercel.app/) |
 | 3 | Tumbledry | [`tumbledry.in/`](./tumbledry.in) | [tumbledry.in](https://tumbledry.in/) | [tumbledryin.vercel.app](https://tumbledryin.vercel.app/) |
-| 4 | Clezo | [`clezo.in/`](./clezo.in) | [clezo.in](https://clezo.in/) | _Not deployed yet_ |
+| 4 | Clezo | [`clezo.in/`](./clezo.in) | [clezo.in](https://clezo.in/) | [https://clezoin.vercel.app](https://clezoin.vercel.app/) |
 | 5 | Fabrico | [`fabrico.in/`](./fabrico.in) | [fabrico.in](https://fabrico.in/) | [fabricoin.vercel.app](https://fabricoin.vercel.app/) |
 | 6 | Revivo | [`revivo.in/`](./revivo.in) | [revivo.in](https://revivo.in/) | [revivoin.vercel.app](https://revivoin.vercel.app/) |
 | 7 | Cremmjoy | [`cremmjoy.com/`](./cremmjoy.com) | [cremmjoy.com](https://www.cremmjoy.com/) | [cremmjoycom.vercel.app](https://cremmjoycom.vercel.app/) |
