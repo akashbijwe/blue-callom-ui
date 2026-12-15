@@ -17,6 +17,7 @@ Redesigned website demos built by [Navax AI](https://navax-ai.com/) for prospect
 | 11 | SMARTCharts | [`mysmartcharts.com/`](./mysmartcharts.com) | [mysmartcharts.com](https://www.mysmartcharts.com/) | [mysmartchartscom.vercel.app](https://mysmartchartscom.vercel.app/) |
 | 12 | Verden Logistics | [`verdenlogistics.com/`](./verdenlogistics.com) | [verdenlogistics.com](https://verdenlogistics.com/) | _Not deployed yet_ |
 | 13 | Shah Movers | [`shahmovers.com/`](./shahmovers.com) | [shahmovers.com](https://www.shahmovers.com/) | _Not deployed yet_ |
+| 14 | Reesha Dubai | [`reeshadubai.com/`](./reeshadubai.com) | [reeshadubai.com](https://reeshadubai.com/) | _Not deployed yet_ |
 
 Other files: [`prospects.xlsx`](./prospects.xlsx) is the prospect list, and [`CLAUDE.md`](./CLAUDE.md) holds the outreach rules.
 
