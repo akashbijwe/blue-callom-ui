@@ -22,6 +22,7 @@ Redesigned website demos built by [Navax AI](https://navax-ai.com/) for prospect
 | 16 | Fixwell | [`fixwell.ae/`](./fixwell.ae) | [fixwell.ae](https://fixwell.ae/) | [https://fixwellae.vercel.app/](https://fixwellae.vercel.app/) |
 | 17 | MD Aishwaryam | [`mdaishwaryam.com/`](./mdaishwaryam.com) | [mdaishwaryam.com](https://www.mdaishwaryam.com/) | _Not deployed yet_ |
 | 18 | Dubai Wall Paint Services | [`dubaiwallpaintservices.com/`](./dubaiwallpaintservices.com) | [dubaiwallpaintservices.com](https://dubaiwallpaintservices.com/) | _Not deployed yet_ |
+| 19 | Handyman Services Dubai | [`handyman-services-dubai.com/`](./handyman-services-dubai.com) | [handyman-services-dubai.com](https://handyman-services-dubai.com/) | _Not deployed yet_ |
 
 Other files: [`prospects.xlsx`](./prospects.xlsx) is the prospect list, and [`CLAUDE.md`](./CLAUDE.md) holds the outreach rules.
 
