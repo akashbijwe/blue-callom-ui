@@ -16,10 +16,10 @@ Redesigned website demos built by [Navax AI](https://navax-ai.com/) for prospect
 | 10 | Vroom Power | [`vroom-power.com/`](./vroom-power.com) | [vroom-power.com](https://www.vroom-power.com/) | [vroom-powercom.vercel.app](https://vroom-powercom.vercel.app/) |
 | 11 | SMARTCharts | [`mysmartcharts.com/`](./mysmartcharts.com) | [mysmartcharts.com](https://www.mysmartcharts.com/) | [mysmartchartscom.vercel.app](https://mysmartchartscom.vercel.app/) |
 | 12 | Verden Logistics | [`verdenlogistics.com/`](./verdenlogistics.com) | [verdenlogistics.com](https://verdenlogistics.com/) | [https://verdenlogisticscom.vercel.app/](https://verdenlogisticscom.vercel.app/) |
-| 13 | Shah Movers | [`shahmovers.com/`](./shahmovers.com) | [shahmovers.com](https://www.shahmovers.com/) | _Not deployed yet_ |
-| 14 | Reesha Dubai | [`reeshadubai.com/`](./reeshadubai.com) | [reeshadubai.com](https://reeshadubai.com/) | _Not deployed yet_ |
-| 15 | Primex 24/7 | [`primex247.ae/`](./primex247.ae) | [primex247.ae](https://primex247.ae/) | _Not deployed yet_ |
-| 16 | Fixwell | [`fixwell.ae/`](./fixwell.ae) | [fixwell.ae](https://fixwell.ae/) | _Not deployed yet_ |
+| 13 | Shah Movers | [`shahmovers.com/`](./shahmovers.com) | [shahmovers.com](https://www.shahmovers.com/) | [https://shahmoverscom.vercel.app/](https://shahmoverscom.vercel.app/) |
+| 14 | Reesha Dubai | [`reeshadubai.com/`](./reeshadubai.com) | [reeshadubai.com](https://reeshadubai.com/) | [https://reeshadubaicom.vercel.app/](https://reeshadubaicom.vercel.app/) |
+| 15 | Primex 24/7 | [`primex247.ae/`](./primex247.ae) | [primex247.ae](https://primex247.ae/) | [https://primex247ae.vercel.app/](https://primex247ae.vercel.app/) |
+| 16 | Fixwell | [`fixwell.ae/`](./fixwell.ae) | [fixwell.ae](https://fixwell.ae/) | [https://fixwellae.vercel.app/](https://fixwellae.vercel.app/) |
 
 Other files: [`prospects.xlsx`](./prospects.xlsx) is the prospect list, and [`CLAUDE.md`](./CLAUDE.md) holds the outreach rules.
 
