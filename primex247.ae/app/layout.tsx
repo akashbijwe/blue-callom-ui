@@ -1,0 +1,22 @@
+import type { Metadata } from "next";
+import { Inter, Sora } from "next/font/google";
+import Footer from "@/components/Footer";
+import Header from "@/components/Header";
+import { Ripple } from "@/components/Interactive";
+import "./globals.css";
+
+const sans = Inter({ variable: "--font-sans", subsets: ["latin"] });
+const serif = Sora({ variable: "--font-serif", subsets: ["latin"] });
+
+export const metadata: Metadata = {
+  title: "Primex Technical Services | Renovation, fit-out, pools & landscaping in Dubai",
+  description: "Primex Technical Services LLC: villa, apartment, kitchen, bathroom and office renovation, flooring, painting, pools and landscaping across Dubai, Sharjah and Abu Dhabi. Free quotation.",
+};
+
+export default function RootLayout({ children }: LayoutProps<"/">) {
+  return (
+    <html lang="en" className={`${sans.variable} ${serif.variable}`}>
+      <body><Header />{children}<Footer /><Ripple /></body>
+    </html>
+  );
+}
