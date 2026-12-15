@@ -12,14 +12,14 @@ export default function Header() {
   useEffect(() => { document.body.style.overflow = open ? "hidden" : ""; }, [open]);
   const close = () => setOpen(false);
   return (
-    <header className={`hdr ${sc ? "sc" : ""}`}>
+    <header className={`hdr ${sc ? "sc" : ""} ${path !== "/" ? "lt" : ""}`}>
       <div className="wrap nav">
         <Link href="/" className="brand" onClick={close} aria-label="Primex home"><Image src="/img/logo.png" alt="Primex 247 Building & Renovation" width={800} height={380} priority /></Link>
         <nav className={`links ${open ? "open" : ""}`}>
           <Link href="/" className={path === "/" ? "act" : ""} onClick={close}>Home</Link>
           {NAV.map(([n, h]) => <Link key={h} href={h} className={path === h ? "act" : ""} onClick={close}>{n}</Link>)}
           <a className="tel" href={`tel:${SITE.tel}`}><Ico name="phone" size={16} /> {SITE.phone}</a>
-          <Link className="btn btn-g sm" href="/contact#quote" onClick={close}>Request a quote</Link>
+          <Link className="btn btn-d sm" href="/contact#quote" onClick={close}>Request a quote</Link>
         </nav>
         <button className="burger" aria-label="Menu" aria-expanded={open} onClick={() => setOpen(!open)}><Ico name={open ? "x" : "menu"} size={26} /></button>
       </div>
