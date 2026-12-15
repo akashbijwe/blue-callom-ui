@@ -18,7 +18,7 @@ export default function Header() {
   useEffect(() => { document.body.style.overflow = open ? "hidden" : ""; }, [open]);
   const close = () => setOpen(false);
   return (
-    <header className={`hdr ${sc ? "sc" : ""}`}>
+    <header className={`hdr ${sc ? "scrolled" : ""}`}>
       <div className="topbar">
         <div className="wrap tb">
           <span><Ico name="pin" size={14} /> Karama, Dubai, UAE</span>
