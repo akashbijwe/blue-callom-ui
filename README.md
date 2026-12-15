@@ -15,7 +15,7 @@ Redesigned website demos built by [Navax AI](https://navax-ai.com/) for prospect
 | 9 | Aerial Vantage | [`aerialvantage.us/`](./aerialvantage.us) | [aerialvantage.us](https://aerialvantage.us/) | [aerialvantageus.vercel.app](https://aerialvantageus.vercel.app/) |
 | 10 | Vroom Power | [`vroom-power.com/`](./vroom-power.com) | [vroom-power.com](https://www.vroom-power.com/) | [vroom-powercom.vercel.app](https://vroom-powercom.vercel.app/) |
 | 11 | SMARTCharts | [`mysmartcharts.com/`](./mysmartcharts.com) | [mysmartcharts.com](https://www.mysmartcharts.com/) | [mysmartchartscom.vercel.app](https://mysmartchartscom.vercel.app/) |
-| 12 | Verden Logistics | [`verdenlogistics.com/`](./verdenlogistics.com) | [verdenlogistics.com](https://verdenlogistics.com/) | _Not deployed yet_ |
+| 12 | Verden Logistics | [`verdenlogistics.com/`](./verdenlogistics.com) | [verdenlogistics.com](https://verdenlogistics.com/) | [https://verdenlogisticscom.vercel.app/](https://verdenlogisticscom.vercel.app/) |
 | 13 | Shah Movers | [`shahmovers.com/`](./shahmovers.com) | [shahmovers.com](https://www.shahmovers.com/) | _Not deployed yet_ |
 | 14 | Reesha Dubai | [`reeshadubai.com/`](./reeshadubai.com) | [reeshadubai.com](https://reeshadubai.com/) | _Not deployed yet_ |
 | 15 | Primex 24/7 | [`primex247.ae/`](./primex247.ae) | [primex247.ae](https://primex247.ae/) | _Not deployed yet_ |

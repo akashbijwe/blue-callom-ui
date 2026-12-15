@@ -12,7 +12,7 @@ export default function Header() {
   const [sc, setSc] = useState(false);
   useEffect(() => { const f = () => setSc(window.scrollY > 8); f(); window.addEventListener("scroll", f, { passive: true }); return () => window.removeEventListener("scroll", f); }, []);
   return (
-    <header className={`hdr ${sc ? "sc" : ""}`}>
+    <header className={`hdr ${sc ? "scrolled" : ""}`}>
       <div className="wrap nav">
         <Link href="/" className="brand" onClick={() => setOpen(false)}><Image src="/img/icon.png" alt="" width={44} height={44} priority /><span><b>Clezo</b><small>Express Laundry</small></span></Link>
         <nav className={open ? "links open" : "links"}>

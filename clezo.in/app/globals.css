@@ -28,7 +28,7 @@ h1 em{font-style:normal;color:var(--cyan)}
 
 /* header */
 .hdr{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.86);backdrop-filter:blur(14px);border-bottom:1px solid transparent;transition:border-color .2s,box-shadow .2s}
-.hdr.sc{border-color:var(--line);box-shadow:0 8px 30px rgba(0,35,51,.06)}
+.hdr.scrolled{border-color:var(--line);box-shadow:0 8px 30px rgba(0,35,51,.06)}
 .nav{display:flex;align-items:center;justify-content:space-between;height:76px}
 .brand{display:flex;align-items:center;gap:12px}.brand img{border-radius:50%}
 .brand span{display:flex;flex-direction:column;line-height:1.1}.brand b{font-size:1.35rem;color:var(--navy);letter-spacing:-.02em}.brand small{font-size:.7rem;color:var(--muted);font-weight:700;letter-spacing:.06em;text-transform:uppercase}
@@ -245,9 +245,9 @@ a.cway:hover{border-color:var(--cyan);box-shadow:var(--sh);transform:translateX(
 
 /* floating pill nav */
 .hdr{position:fixed;top:14px;left:0;right:0;background:none;backdrop-filter:none;border:0;box-shadow:none}
-.hdr.sc{box-shadow:none;border:0}
+.hdr.scrolled{box-shadow:none;border:0}
 .hdr .nav{max-width:1120px;height:64px;margin:0 auto;padding:0 12px 0 16px;background:rgba(255,255,255,.82);backdrop-filter:blur(18px) saturate(1.4);border:1px solid rgba(255,255,255,.7);border-radius:999px;box-shadow:0 12px 40px rgba(0,35,51,.16)}
-.hdr.sc .nav{background:rgba(255,255,255,.94)}
+.hdr.scrolled .nav{background:rgba(255,255,255,.94)}
 .brand img{width:40px;height:40px}
 .links{gap:22px}
 .links .btn{border-radius:999px}
@@ -396,6 +396,6 @@ a.cway:hover{border-color:var(--cyan);box-shadow:var(--sh);transform:translateX(
 .aurora .a3{width:700px;height:700px;left:35%;top:25%;background:radial-gradient(circle,rgba(2,132,199,.4),transparent 62%)}
 .hx-pill{backdrop-filter:none;background:rgba(255,255,255,.1)}
 .glass{backdrop-filter:none;background:rgba(14,52,72,.72)}
-.hdr .nav,.hdr.sc .nav{backdrop-filter:none;background:rgba(255,255,255,.95)}
+.hdr .nav,.hdr.scrolled .nav{backdrop-filter:none;background:rgba(255,255,255,.95)}
 .ring,.orb,.giant-marq>div{will-change:transform}
 .hx,.giant-marq{contain:paint}
