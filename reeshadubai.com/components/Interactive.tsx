@@ -1,6 +1,8 @@
 "use client";
 import Image from "next/image";
+import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
+import { Kinetic } from "./Modern";
 import Ico from "./Ico";
 import { FLOW, PL_STEPS, PRODUCTS, REVIEWS, SITE } from "@/lib/data";
 
@@ -17,20 +19,29 @@ export function Ripple() {
   return null;
 }
 
-const HERO = [["/img/hero1.jpg", "The everyday pantry"], ["/img/hero2.jpg", "Your health, our promise"], ["/img/hero3.jpg", "Premium basmati rice range"]];
+const SLIDES = [
+  { img: "/img/shelf2.jpg", top: "#e9c0e2", mid: "#c992a4", k: "Only with Reesha", t: "Your health, *our promise.*", d: "Experience the taste of premium quality: rice, flour, oil, sugar and spices from a trusted Dubai trading house.", dark: false },
+  { img: "/img/shelf3.jpg", top: "#eac1e4", mid: "#c08fa9", k: "Premium range", t: "Basmati rice, *the royal grain.*", d: "Long-grain and 1121 Sella basmati, sourced carefully and supplied in bulk for trade and retail.", dark: false },
+  { img: "/img/shelf1.jpg", top: "#5f92ba", mid: "#ada69c", k: "Bonding sweet moments", t: "Everyday staples, *done right.*", d: "Chakki atta, edible oil, sugar, lentils and spices, packed to international quality standards.", dark: true },
+];
 export function HeroStage() {
-  const [i, setI] = useState(0); const [hold, setHold] = useState(false); const ref = useRef<HTMLDivElement>(null);
-  useEffect(() => { if (hold || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return; const t = setTimeout(() => setI((v) => (v + 1) % HERO.length), 5200); return () => clearTimeout(t); }, [i, hold]);
-  const move = (e: React.MouseEvent) => { const el = ref.current; if (!el) return; const r = el.getBoundingClientRect(); el.style.setProperty("--px", String((e.clientX - r.left) / r.width - 0.5)); el.style.setProperty("--py", String((e.clientY - r.top) / r.height - 0.5)); };
+  const [i, setI] = useState(0); const [hold, setHold] = useState(false);
+  useEffect(() => { if (hold || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return; const t = setTimeout(() => setI((v) => (v + 1) % SLIDES.length), 6500); return () => clearTimeout(t); }, [i, hold]);
   return (
-    <div className="hs" ref={ref} onMouseMove={move} onMouseEnter={() => setHold(true)} onMouseLeave={() => setHold(false)}>
-      <div className="hs-card">
-        {HERO.map(([src, alt], n) => <div key={src} className={`hs-sl ${n === i ? "on" : ""}`} aria-hidden={n !== i}><Image src={src} alt={alt} fill sizes="(max-width:900px) 92vw, 620px" priority={n === 0} style={{ objectFit: "cover" }} /></div>)}
-        <div className="hs-bars">{HERO.map(([s], n) => <button key={s} aria-label={`Slide ${n + 1}`} className={n === i ? "on" : n < i ? "done" : ""} onClick={() => setI(n)}><i /></button>)}</div>
-      </div>
-      <div className="hs-photo"><Image src="/img/grains.jpg" alt="Bowls of grains, pulses and seeds" fill sizes="220px" style={{ objectFit: "cover" }} /></div>
-      <div className="hs-chip ca"><span><Ico name="star" size={18} /></span><div><b>{SITE.rating} on Google</b><small>based on {SITE.reviews} reviews</small></div></div>
-      <div className="hs-chip cb"><span><Ico name="globe" size={18} /></span><div><b>{SITE.partners}+</b><small>global partners</small></div></div>
+    <div className="hero-st" onMouseEnter={() => setHold(true)} onMouseLeave={() => setHold(false)}>
+      {SLIDES.map((s, n) => (
+        <div key={s.img} className={`hs-slide ${n === i ? "on" : ""} ${s.dark ? "dk" : ""}`} style={{ background: `linear-gradient(180deg, ${s.top}, ${s.mid} 70%)` }} aria-hidden={n !== i}>
+          <div className="hs-shelf"><Image src={s.img} alt="" fill sizes="(max-width:900px) 900px, 100vw" priority={n === 0} style={{ objectFit: "cover", objectPosition: "50% 100%" }} /></div>
+          <div className="wrap hs-txt">
+            <span className="eyebrow">{s.k}</span>
+            <h1 key={n === i ? "a" : "b"}><Kinetic text={s.t} /></h1>
+            <div className="cta">
+              <Link className="btn btn-m" href="/products">Explore products <Ico name="arrow" size={18} /></Link>
+              <Link className="btn btn-o" href="/contact#enquire">Request a quote</Link>
+            </div>
+          </div>
+        </div>))}
+      <div className="hs-bars">{SLIDES.map((s, n) => <button key={s.img} aria-label={`Slide ${n + 1}`} className={n === i ? "on" : n < i ? "done" : ""} onClick={() => setI(n)}><i /></button>)}</div>
     </div>
   );
 }
@@ -49,11 +60,11 @@ export function TradeDesk() {
         <div className="td-list" role="tablist" aria-label="Products">
           {PRODUCTS.map((x, n) => (
             <button key={x.id} role="tab" aria-selected={n === a} className={n === a ? "on" : ""} onClick={() => setA(n)} onMouseEnter={() => setA(n)}>
-              <Image src={x.icon} alt="" width={44} height={44} /><span>{x.name}</span>{basket.includes(x.name) && <i><Ico name="check" size={14} stroke={3} /></i>}
+              <Image src={x.icon} alt="" width={40} height={40} /><span>{x.name}</span>{basket.includes(x.name) && <i><Ico name="check" size={14} stroke={3} /></i>}
             </button>))}
         </div>
-        <div className="td-d" key={p.id}>
-          <div className="td-ph">{p.photo ? <Image src={p.photo} alt={p.name} fill sizes="(max-width:900px) 92vw, 380px" style={{ objectFit: "cover" }} /> : <Image className="td-ic" src={p.icon} alt={p.name} width={200} height={200} />}</div>
+        <div className="td-d" key={p.id} data-id={p.id}>
+          <div className="td-ph">{p.photo ? <Image src={p.photo} alt={p.name} fill sizes="(max-width:900px) 92vw, 380px" style={{ objectFit: "cover" }} /> : <Image className="td-ic" src={p.icon.replace(".png", "-w.png")} alt={p.name} width={180} height={180} />}</div>
           <div className="td-b">
             <h3>{p.name}</h3><p>{p.lead}</p>
             <ul>{p.tags.map((t) => <li key={t}>{t}</li>)}</ul>
@@ -102,22 +113,18 @@ export function PrivateLabel() {
 }
 
 export function Reviews() {
-  const [i, setI] = useState(0); const [hold, setHold] = useState(false);
-  useEffect(() => { if (hold) return; const t = setTimeout(() => setI((v) => (v + 1) % REVIEWS.length), 7500); return () => clearTimeout(t); }, [i, hold]);
+  const ref = useRef<HTMLDivElement>(null);
+  const go = (d: number) => { const el = ref.current; if (el) el.scrollBy({ left: d * Math.min(420, el.clientWidth * 0.85), behavior: "smooth" }); };
   return (
-    <div className="rvw" onMouseEnter={() => setHold(true)} onMouseLeave={() => setHold(false)}>
-      <div className="rvw-stage">{REVIEWS.map((r, n) => (
-        <figure key={r.n} className={n === i ? "on" : ""} aria-hidden={n !== i}>
+    <div className="rail">
+      <div className="rail-t" ref={ref}>{REVIEWS.map((r, n) => (
+        <figure key={r.n} className={`rc c${n % 4}`}>
           <div className="stars" aria-label="5 out of 5 stars">★★★★★</div>
           <blockquote>“{r.t}”</blockquote>
           <figcaption><span>{r.n[0]}</span><div><b>{r.n}</b><small>Google review · {r.d}</small></div></figcaption>
         </figure>))}
       </div>
-      <div className="rvw-nav">
-        <button aria-label="Previous review" onClick={() => setI((i + REVIEWS.length - 1) % REVIEWS.length)}><Ico name="arrow" size={18} /></button>
-        {REVIEWS.map((r, n) => <i key={r.n} className={n === i ? "on" : ""} onClick={() => setI(n)} />)}
-        <button aria-label="Next review" onClick={() => setI((i + 1) % REVIEWS.length)}><Ico name="arrow" size={18} /></button>
-      </div>
+      <div className="rail-n"><button aria-label="Previous reviews" onClick={() => go(-1)}><Ico name="arrow" size={18} /></button><button aria-label="Next reviews" onClick={() => go(1)}><Ico name="arrow" size={18} /></button></div>
     </div>
   );
 }

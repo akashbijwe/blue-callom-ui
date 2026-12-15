@@ -10,12 +10,12 @@ export const NAV: [string, string][] = [["Products", "/products"], ["About", "/a
 export type Product = { id: string; name: string; icon: string; photo?: string; lead: string; tags: string[] };
 export const PRODUCTS: Product[] = [
   { id: "wheat-flour", name: "Whole wheat flour", icon: "/img/p-flour.png", lead: "100% natural wheat flour, hygienically made. The wheat is cleaned, dried and freshly ground in-house at slow speed, retaining its nutrients.", tags: ["100% natural", "Ground in-house", "Slow-speed milling"] },
-  { id: "rice", name: "Rice", icon: "/img/p-rice.png", photo: "/img/hero3.jpg", lead: "An extensive selection of premium grains, from aromatic Basmati to hearty Jasmine and versatile long-grain varieties. Carefully sourced from renowned regions, so every grain is fluffy and fragrant.", tags: ["Basmati", "Jasmine", "Long grain"] },
+  { id: "rice", name: "Rice", icon: "/img/p-rice.png", photo: "/img/shelf3.jpg", lead: "An extensive selection of premium grains, from aromatic Basmati to hearty Jasmine and versatile long-grain varieties. Carefully sourced from renowned regions, so every grain is fluffy and fragrant.", tags: ["Basmati", "Jasmine", "Long grain"] },
   { id: "grains", name: "Grains & legumes", icon: "/img/p-grains.png", photo: "/img/grains.jpg", lead: "Grains and legumes that add depth and nutrition to meals: aromatic rice, ancient grains, beans and lentils, with organic and specialty options.", tags: ["Beans", "Lentils", "Organic & specialty"] },
   { id: "spices", name: "Spices & seasoning", icon: "/img/p-spices.png", photo: "/img/spices.jpg", lead: "Premium herbs, spices and blends sourced from around the world for authentic flavor, from classics like cinnamon, cumin and paprika to unique blends and regional specialties.", tags: ["Cinnamon", "Cumin", "Paprika", "Blends"] },
   { id: "milk-powder", name: "Milk powder", icon: "/img/p-milk.png", lead: "One of the leading suppliers of milk and related products, specializing in the supply of milk powder.", tags: ["Milk powder", "Dairy products"] },
   { id: "canned-food", name: "Canned foods", icon: "/img/p-canned.png", lead: "A wide selection of high-quality canned goods at competitive prices, for trade and retail customers.", tags: ["Wide selection", "Competitive prices"] },
-  { id: "oil", name: "Edible oil", icon: "/img/p-oil.png", photo: "/img/hero1.jpg", lead: "Top-quality food oils from a reliable dealer, with the service to match. Pure oil in sturdy, intact packaging, as one client put it.", tags: ["Food oils", "Bulk supply"] },
+  { id: "oil", name: "Edible oil", icon: "/img/p-oil.png", photo: "/img/shelf2.jpg", lead: "Top-quality food oils from a reliable dealer, with the service to match. Pure oil in sturdy, intact packaging, as one client put it.", tags: ["Food oils", "Bulk supply"] },
 ];
 
 export const VALUES: [string, string, string][] = [

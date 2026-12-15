@@ -1,77 +1,76 @@
 import Image from "next/image";
 import Link from "next/link";
 import Ico from "@/components/Ico";
-import { HeroStage, PrivateLabel, Reviews, TradeDesk, TradeFlow } from "@/components/Interactive";
+import { HeroStage, PrivateLabel, Reviews, TradeFlow } from "@/components/Interactive";
 import { Kinetic } from "@/components/Modern";
 import { CountUp, Reveal } from "@/components/Motion";
 import { ContactCTA } from "@/components/Sections";
-import { SITE, TICK, VALUES } from "@/lib/data";
+import { PRODUCTS, SITE, TICK, VALUES } from "@/lib/data";
 
 export default function Home() {
   const years = new Date().getFullYear() - SITE.since;
+  const dark = new Set(["grains", "spices", "canned-food", "oil"]);
   return (
     <main>
-      <section className="hero">
-        <div className="wrap hero-g">
-          <div>
-            <span className="eyebrow">Get to know us</span>
-            <h1><Kinetic text="Your one-stop solution for *food commodities.*" /></h1>
-            <p className="lead">Reesha General Trading LLC is one of the UAE’s biggest international agro commodity foodstuff export trading companies. We have worked for you since 2016.</p>
-            <div className="cta">
-              <Link className="btn btn-m" href="/products">Explore products <Ico name="arrow" size={18} /></Link>
-              <Link className="btn btn-g" href="/contact#enquire">Enquire now</Link>
-            </div>
-            <ul className="trust"><li><Ico name="check" size={18} stroke={2.4} /> B2B services</li><li><Ico name="check" size={18} stroke={2.4} /> Global reach</li><li><Ico name="check" size={18} stroke={2.4} /> Trustworthy trading partner</li></ul>
+      <section className="hero"><HeroStage /></section>
+
+      <section className="tick" aria-label="Products"><div className="tick-t">{[...TICK, ...TICK].map((t, n) => <span key={n} aria-hidden={n >= TICK.length}><b>✺</b>{t}</span>)}</div></section>
+
+      <section className="sec" id="range">
+        <div className="wrap">
+          <Reveal className="head split-h">
+            <div><span className="eyebrow dk">From our pantry</span><h2 className="h2"><Kinetic text="Seven staples, *one trusted supplier.*" /></h2></div>
+            <p className="lead dk">Quality drives every product we provide. Pick a category to see what we supply in bulk.</p>
+          </Reveal>
+          <div className="bento">
+            {PRODUCTS.map((p, i) => (
+              <Reveal key={p.id} delay={i * 50} className={`b-${i}`}>
+                <Link href={`/products#${p.id}`} data-id={p.id} className={`bt ${dark.has(p.id) ? "lt" : ""}`}>
+                  <span className="bt-n">0{i + 1}</span>
+                  <h3>{p.name}</h3>
+                  <p>{p.tags.slice(0, 2).join(" · ")}</p>
+                  <Image className="bt-i" src={p.icon.replace(".png", dark.has(p.id) ? "-w.png" : "-p.png")} alt="" width={200} height={200} />
+                  <i className="bt-a"><Ico name="arrow" size={20} /></i>
+                </Link>
+              </Reveal>))}
           </div>
-          <HeroStage />
         </div>
       </section>
 
-      <section className="tick" aria-label="Products"><div className="tick-t">{[...TICK, ...TICK].map((t, n) => <span key={n} aria-hidden={n >= TICK.length}><i />{t}</span>)}</div></section>
-
-      <section className="sec">
+      <section className="sec warm">
         <div className="wrap split">
           <Reveal>
+            <div className="collage">
+              <div className="cl a"><Image src="/img/grains.jpg" alt="Bowls of grains, pulses and seeds seen from above" fill sizes="(max-width:900px) 70vw, 340px" style={{ objectFit: "cover" }} /></div>
+              <div className="cl b"><Image src="/img/spices.jpg" alt="Spices and herbs in bowls and wooden scoops" fill sizes="(max-width:900px) 70vw, 340px" style={{ objectFit: "cover" }} /></div>
+              <div className="seal" aria-hidden="true">
+                <svg viewBox="0 0 120 120"><defs><path id="c" d="M60,60 m-46,0 a46,46 0 1,1 92,0 a46,46 0 1,1 -92,0" /></defs><text><textPath href="#c">• Bonding sweet moments • Since {SITE.since} </textPath></text></svg>
+                <b>{years}+</b>
+              </div>
+            </div>
+          </Reveal>
+          <Reveal delay={100}>
             <span className="eyebrow dk">Who we are</span>
             <h2 className="h2"><Kinetic text="Purity, precision, *and performance.*" /></h2>
             <p className="lead dk">Reesha Dubai has grown into one of the most reliable names in global agro-commodity and foodstuff trading. We provide premium-grade pulses, grains, seeds, spices and other essential agro-products to markets worldwide, with relationships across the supply chain, from local farmers to international distributors.</p>
+            <div className="nums">
+              <div><b><CountUp to={years} suffix="+" /></b><span>years trading</span></div>
+              <div><b><CountUp to={SITE.partners} suffix="+" /></b><span>global partners</span></div>
+              <div><b>{SITE.rating}<small>★</small></b><span>{SITE.reviews} Google reviews</span></div>
+            </div>
             <Link className="btn btn-d" href="/about">About Reesha <Ico name="arrow" size={18} /></Link>
           </Reveal>
-          <Reveal delay={100}>
-            <div className="stg">
-              <div><b><CountUp to={years} suffix="+" /></b><span>Years trading since {SITE.since}</span></div>
-              <div><b><CountUp to={SITE.partners} suffix="+" /></b><span>Global partners</span></div>
-              <div><b>{SITE.rating}</b><span>Google rating, {SITE.reviews} reviews</span></div>
-              <div><b><CountUp to={7} /></b><span>Commodity categories</span></div>
-            </div>
-          </Reveal>
         </div>
       </section>
 
-      <section className="sec cream" id="trade">
-        <div className="wrap">
-          <Reveal className="head">
-            <span className="eyebrow dk">Our product range</span>
-            <h2 className="h2"><Kinetic text="Explore the range, *build your enquiry.*" /></h2>
-            <p className="lead dk">Pick the commodities you need, tell us where they are going, and send the enquiry in one go.</p>
-          </Reveal>
-          <Reveal delay={80}><TradeDesk /></Reveal>
-        </div>
-      </section>
-
-      <section className="range">
-        <Image src="/img/range.jpg" alt="The Reesha range of rice, flour, oil, sugar and spices on a wooden shelf" fill sizes="100vw" style={{ objectFit: "cover" }} />
-        <div className="range-c wrap"><Reveal><div className="range-card"><span className="eyebrow">Only with Reesha</span><h2>Your health, our promise.</h2><p>Experience the taste of premium quality.</p></div></Reveal></div>
-      </section>
-
-      <section className="sec dk">
+      <section className="sec plum">
         <div className="wrap split">
           <Reveal>
             <span className="eyebrow">Private labeling services</span>
             <h2 className="h2"><Kinetic text="Your brand, *our expertise.*" /></h2>
             <p className="lead">Reesha has the robust infrastructure to become your trusted partner in private label food commodities. With global sourcing strength and state-of-the-art processing capabilities, we bring your brand to life.</p>
             <PrivateLabel />
-            <Link className="btn btn-g" href="/contact#enquire">Talk to us <Ico name="arrow" size={18} /></Link>
+            <Link className="btn btn-m" href="/contact#enquire">Talk to us <Ico name="arrow" size={18} /></Link>
           </Reveal>
           <Reveal delay={100}>
             <div className="plv"><Image src="/img/warehouse.jpg" alt="Forklift moving palletised sacks in a warehouse" fill sizes="(max-width:900px) 92vw, 520px" style={{ objectFit: "cover" }} /><div className="plv-c ca"><b>Seamless service</b><small>From product selection and packaging design to export logistics</small></div><div className="plv-c cb"><b>Tailored solutions</b><small>We manage the entire supply chain to international standards</small></div></div>
@@ -91,22 +90,20 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="sec plum">
+      <section className="sec warm">
         <div className="wrap">
-          <Reveal className="head center"><span className="eyebrow">What drives us</span><h2 className="h2"><Kinetic text="Four promises *on every shipment.*" /></h2></Reveal>
-          <div className="vals">{VALUES.map(([img, t, d], i) => <Reveal key={t} delay={i * 80}><div className="val"><span><Image src={img} alt="" width={64} height={64} /></span><h3>{t}</h3><p>{d}</p></div></Reveal>)}</div>
+          <Reveal className="head center"><span className="eyebrow dk">What drives us</span><h2 className="h2"><Kinetic text="Four promises *on every shipment.*" /></h2></Reveal>
+          <div className="vals">{VALUES.map(([img, t, d], i) => <Reveal key={t} delay={i * 80}><div className={`val v${i}`}><span><Image src={img} alt="" width={64} height={64} /></span><h3>{t}</h3><p>{d}</p></div></Reveal>)}</div>
         </div>
       </section>
 
-      <section className="sec cream">
-        <div className="wrap split">
-          <Reveal>
-            <span className="eyebrow dk">Google reviews</span>
-            <h2 className="h2"><Kinetic text="Customers *love us.*" /></h2>
+      <section className="sec rev-s">
+        <div className="wrap">
+          <Reveal className="head split-h">
+            <div><span className="eyebrow dk">Google reviews</span><h2 className="h2"><Kinetic text="Customers *love us.*" /></h2></div>
             <div className="rate"><b>{SITE.rating}</b><div><div className="stars" aria-hidden="true">★★★★★</div><small>Based on {SITE.reviews} Google reviews</small></div></div>
-            <p className="lead dk">Quick responses, on-time deliveries and consistent quality, in our customers’ own words.</p>
           </Reveal>
-          <Reveal delay={100}><Reviews /></Reveal>
+          <Reveal><Reviews /></Reveal>
         </div>
       </section>
 

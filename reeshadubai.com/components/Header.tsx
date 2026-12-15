@@ -12,7 +12,7 @@ export default function Header() {
   useEffect(() => { document.body.style.overflow = open ? "hidden" : ""; }, [open]);
   const close = () => setOpen(false);
   return (
-    <header className={`hdr ${sc ? "sc" : ""}`}>
+    <header className={`hdr ${sc ? "sc" : ""} ${path !== "/" ? "lt" : ""}`}>
       <div className="wrap nav">
         <Link href="/" className="brand" onClick={close} aria-label="Reesha home"><Image src="/img/logo.png" alt="Reesha, bonding sweet moments" width={520} height={499} priority /></Link>
         <nav className={`links ${open ? "open" : ""}`}>
