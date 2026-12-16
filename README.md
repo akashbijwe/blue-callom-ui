@@ -20,6 +20,13 @@ Redesigned website demos built by [Navax AI](https://navax-ai.com/) for prospect
 | 14 | Reesha Dubai | [`reeshadubai.com/`](./reeshadubai.com) | [reeshadubai.com](https://reeshadubai.com/) | [https://reeshadubaicom.vercel.app/](https://reeshadubaicom.vercel.app/) |
 | 15 | Primex 24/7 | [`primex247.ae/`](./primex247.ae) | [primex247.ae](https://primex247.ae/) | [https://primex247ae.vercel.app/](https://primex247ae.vercel.app/) |
 | 16 | Fixwell | [`fixwell.ae/`](./fixwell.ae) | [fixwell.ae](https://fixwell.ae/) | [https://fixwellae.vercel.app/](https://fixwellae.vercel.app/) |
+| 17 | MD Aishwaryam | [`mdaishwaryam.com/`](./mdaishwaryam.com) | [mdaishwaryam.com](https://www.mdaishwaryam.com/) | _Not deployed yet_ |
+| 18 | Dubai Wall Paint Services | [`dubaiwallpaintservices.com/`](./dubaiwallpaintservices.com) | [dubaiwallpaintservices.com](https://dubaiwallpaintservices.com/) | _Not deployed yet_ |
+| 19 | Handyman Services Dubai | [`handyman-services-dubai.com/`](./handyman-services-dubai.com) | [handyman-services-dubai.com](https://handyman-services-dubai.com/) | _Not deployed yet_ |
+| 20 | Movers in Dubai | [`moversindubai.net/`](./moversindubai.net) | [moversindubai.net](https://moversindubai.net/) | _Not deployed yet_ |
+| 21 | EFSME | [`efsme.com/`](./efsme.com) | [efsme.com](https://efsme.com/) | _Not deployed yet_ |
+| 22 | Red Rock Real Estate | [`redrockre.ae/`](./redrockre.ae) | [redrockre.ae](https://redrockre.ae/) | _Not deployed yet_ |
+| 23 | Fit Out Bureau | [`fitoutbureau.com/`](./fitoutbureau.com) | [fitoutbureau.com](https://www.fitoutbureau.com/) | _Not deployed yet_ |
 
 Other files: [`prospects.xlsx`](./prospects.xlsx) is the prospect list, and [`CLAUDE.md`](./CLAUDE.md) holds the outreach rules.
 
