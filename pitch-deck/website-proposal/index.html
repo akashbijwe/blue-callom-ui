@@ -193,6 +193,20 @@ h2{font-size:104px;line-height:1.04;font-weight:600;letter-spacing:-.03em}
 #tip[hidden]{display:none}
 @keyframes bob{50%{transform:translateY(-8px)}}
 @keyframes ping{to{transform:scale(1.5);opacity:0}}
+
+.ph2{position:absolute;left:calc(50% - 40px);top:43%;transform:translate(-50%,-50%);width:270px;height:440px;border-radius:54px;border:10px solid var(--ink);background:#fff;padding:34px 26px;display:grid;gap:16px;align-content:start;box-shadow:0 30px 70px rgba(0,0,0,.28)}
+.ph2::before{content:"";width:90px;height:10px;border-radius:6px;background:var(--ink);justify-self:center;margin-bottom:8px}
+.ph2 .a{height:100px;border-radius:26px;background:linear-gradient(135deg,var(--brand),#ff8a78)}.ph2 i{height:16px;border-radius:8px;background:var(--n200)}.ph2 i.h{height:26px;width:70%;background:var(--ink)}
+.ph2 .r{display:grid;grid-template-columns:1fr 1fr;gap:12px}.ph2 .r em{height:70px;border-radius:22px;background:var(--n100);border:2px solid var(--n200)}
+.ph2 .b{height:48px;border-radius:99px;background:var(--ink)}
+.ph2.b2{left:auto;right:90px;transform:translateY(-50%) rotate(7deg);scale:.86;opacity:.9;background:var(--n100)}
+.stores{position:absolute;left:52px;right:52px;bottom:34px;display:flex;gap:14px;justify-content:center}.stores span{padding:12px 26px;border-radius:99px;background:var(--ink);color:#fff;font-size:24px;font-weight:600}
+.focus{position:absolute;left:120px;right:120px;top:430px;display:grid;grid-template-columns:1fr 1.25fr;gap:28px}
+.fy,.fw{border-radius:44px;padding:52px 56px}
+.fy{background:var(--lime);color:var(--ink)}.fy small,.fw small{display:block;font-size:26px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;margin-bottom:26px}.fy small{color:#2f4a0a}.fw small{color:var(--lime)}
+.fy h3{font-size:76px;line-height:1.02;letter-spacing:-.035em;font-weight:600}
+.fw{background:var(--ink);color:#fff}.fw ul{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:20px 34px}
+.fw li{display:flex;align-items:center;gap:20px;font-size:40px;font-weight:600;letter-spacing:-.02em}.fw li::before{content:"";flex:none;width:16px;height:16px;border-radius:50%;background:var(--brand);box-shadow:0 0 0 7px rgba(253,58,37,.2)}
 /* ui */
 #bar{position:fixed;left:0;top:0;height:5px;background:var(--brand);width:0;z-index:20;transition:width .4s}
 #hint{position:fixed;right:18px;bottom:14px;color:#777;font:500 13px Urbanist,sans-serif;z-index:20;opacity:.7}
@@ -238,6 +252,17 @@ body.all #bar,body.all #hint,body.all #nav{display:none}
   <div class="foot"><span><b>Based in New York &amp; Pune</b></span><span>Delivering to USA · Japan · Singapore · UAE · India</span></div>
 </section>
 
+<section class="slide">
+  <img class="logo" src="assets/logo-light.png" alt="Navax AI">
+  <div class="num"></div>
+  <div class="hd"><span class="pill">Your tech partner</span><h2>You run the business. <span class="hl">We run the tech.</span></h2></div>
+  <div class="focus">
+    <div class="fy"><small>You focus on</small><h3>Your customers and growth</h3></div>
+    <div class="fw"><small>We take care of</small><ul><li>Websites</li><li>Mobile apps</li><li>Cloud and DevOps</li><li>Security</li><li>Testing</li><li>Ongoing support</li></ul></div>
+  </div>
+</section>
+
+
 <!-- 3 -->
 <section class="slide">
   <img class="logo" src="assets/logo-light.png" alt="Navax AI">
@@ -247,7 +272,7 @@ body.all #bar,body.all #hint,body.all #nav{display:none}
     <div class="card"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg></i><h3>Performant</h3><p>Fast-loading sites that rank and convert.</p></div>
     <div class="card"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6z"/><path d="m9 12 2 2 4-4"/></svg></i><h3>Secure</h3><p>Reviewed by our security team before launch.</p></div>
     <div class="card"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></i><h3>Free HTTPS</h3><p>SSL included. No extra cost.</p></div>
-    <div class="card"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></i><h3>5 free emails</h3><p>Or unlimited on our Professional plan.</p></div>
+    <div class="card"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></i><h3>Professional emails</h3><p>Unlimited on our Professional plan.</p></div>
     <div class="card"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></i><h3>On-time support</h3><p>Quick responses when you need us.</p></div>
     <div class="card"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="9" r="5"/><path d="m8.5 13.5-1.5 8 5-3 5 3-1.5-8"/></svg></i><h3>12+ years</h3><p>Real-world software experience.</p></div>
   </div>
@@ -289,9 +314,9 @@ body.all #bar,body.all #hint,body.all #nav{display:none}
 <section class="slide">
   <img class="logo" src="assets/logo-light.png" alt="Navax AI">
   <div class="num"></div>
-  <div class="dt"><span class="pill">Why us · 05</span><h2>5 professional <span class="hl">emails</span></h2><p class="sub">Look credible with addresses on your own domain.</p>
-    <ul class="pts"><li>5 free inboxes, or unlimited on Professional</li><li>Hosted on Zoho Mail</li><li>Set up and ready to use</li></ul></div>
-  <div class="vis" style="background:var(--ink);color:#fff;border:0"><small style="color:#8a8a93">Your inboxes (examples)</small><div class="mb"><div>hello@<em>yourbusiness.com</em></div><div>sales@<em>yourbusiness.com</em></div><div>support@<em>yourbusiness.com</em></div><div>info@<em>yourbusiness.com</em></div><div>you@<em>yourbusiness.com</em></div></div></div>
+  <div class="dt"><span class="pill">Why us · 05</span><h2>Professional <span class="hl">emails</span></h2><p class="sub">Look credible with addresses on your own domain.</p>
+    <ul class="pts"><li>Addresses on your own domain</li><li>Unlimited on our Professional plan</li><li>Set up and ready to use</li></ul></div>
+  <div class="vis" style="background:var(--ink);color:#fff;border:0"><small style="color:#8a8a93">Your inboxes (examples)</small><div class="mb"><div>hello@<em>yourbusiness.com</em></div><div>sales@<em>yourbusiness.com</em></div><div>support@<em>yourbusiness.com</em></div><div>info@<em>yourbusiness.com</em></div></div></div>
 </section>
 
 <section class="slide dark">
@@ -331,6 +356,14 @@ body.all #bar,body.all #hint,body.all #nav{display:none}
 
 
 <!-- 7 -->
+<section class="slide dark">
+  <img class="logo" src="assets/logo-dark.png" alt="Navax AI">
+  <div class="num"></div>
+  <div class="dt"><span class="pill">Mobile apps</span><h2>Your business, <span class="lime">in their pocket</span></h2><p class="sub">We design and build mobile apps for iOS and Android.</p>
+    <ul class="pts"><li>Designed around your customers</li><li>Connected to your website and systems</li><li>From idea to the app stores</li></ul></div>
+  <div class="vis" style="background:var(--n900)"><div class="ph2 b2"><div class="a" style="background:linear-gradient(135deg,#8DCA37,#c3e88d)"></div><i class="h"></i><i></i><div class="b"></div></div><div class="ph2"><div class="a"></div><i class="h"></i><i></i><div class="r"><em></em><em></em></div><div class="b"></div></div><div class="stores"><span>App Store</span><span>Google Play</span></div></div>
+</section>
+
 <section class="slide">
   <img class="logo" src="assets/logo-light.png" alt="Navax AI">
   <div class="num"></div>
