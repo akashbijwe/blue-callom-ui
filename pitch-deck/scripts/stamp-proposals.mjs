@@ -11,6 +11,7 @@ const NAVAX_ASSETS = ["logo-light.png", "logo-dark.png", "swirl.jpg", "earth.png
 
 // dir, display name, logo (relative to <dir>/public), chip: "l" light / "d" dark (for white logos)
 const APPS = [
+  ["altiusindia.co.in", "Altius India", "img/logo.png", "l"],
   ["aerialvantage.us", "Aerial Vantage", "img/logo.png", "l"],
   ["blue-callom-ui", "BlueCallom", "logo.png", "l"],
   ["clezo.in", "Clezo", "img/logo-white.png", "d"],
