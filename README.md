@@ -27,6 +27,7 @@ Redesigned website demos built by [Navax AI](https://navax-ai.com/) for prospect
 | 21 | EFSME | [`efsme.com/`](./efsme.com) | [efsme.com](https://efsme.com/) | _Not deployed yet_ |
 | 22 | Red Rock Real Estate | [`redrockre.ae/`](./redrockre.ae) | [redrockre.ae](https://redrockre.ae/) | _Not deployed yet_ |
 | 23 | Fit Out Bureau | [`fitoutbureau.com/`](./fitoutbureau.com) | [fitoutbureau.com](https://www.fitoutbureau.com/) | _Not deployed yet_ |
+| 24 | Shah Movers v2 (Hallmark redesign) | [`shahmovers.com-v2/`](./shahmovers.com-v2) | [shahmovers.com](https://www.shahmovers.com/) | _Not deployed yet_ |
 
 Other files: [`prospects.xlsx`](./prospects.xlsx) is the prospect list, and [`CLAUDE.md`](./CLAUDE.md) holds the outreach rules.
 
